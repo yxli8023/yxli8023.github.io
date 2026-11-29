@@ -1,0 +1,1763 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>多带超导的电磁响应与超流权重 | Yu-Xuan's Blog</title><meta name="author" content="Yu-Xuan"><meta name="copyright" content="Yu-Xuan"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="多带超导的电磁响应与超流权重这份笔记从真实电子的最小耦合出发，建立 Nambu 哈密顿量，再利用热平衡统计推导电流响应，把超流权重拆成动能梯度与配对梯度两部分，进而在正常态能带基底中展开准粒子、顶角及响应核。 考虑一个周期晶格，每个晶胞有 $N$ 个轨道，晶胞数为 $N_c$。用希腊字母标记轨道，用向量 $\mathbf k$ 标记 Bloch 波矢。正常态轨道哈密顿量是 $N$ 阶厄米矩阵：$h">
+<meta property="og:type" content="article">
+<meta property="og:title" content="多带超导的电磁响应与超流权重">
+<meta property="og:url" content="http://example.com/2026/11/29/2026-11-29-MultibandSC/index.html">
+<meta property="og:site_name" content="Yu-Xuan&#39;s Blog">
+<meta property="og:description" content="多带超导的电磁响应与超流权重这份笔记从真实电子的最小耦合出发，建立 Nambu 哈密顿量，再利用热平衡统计推导电流响应，把超流权重拆成动能梯度与配对梯度两部分，进而在正常态能带基底中展开准粒子、顶角及响应核。 考虑一个周期晶格，每个晶胞有 $N$ 个轨道，晶胞数为 $N_c$。用希腊字母标记轨道，用向量 $\mathbf k$ 标记 Bloch 波矢。正常态轨道哈密顿量是 $N$ 阶厄米矩阵：$h">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://example.com/assets/images/SC/multibandSC.png">
+<meta property="article:published_time" content="2026-11-28T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-29T03:54:42.745Z">
+<meta property="article:author" content="Yu-Xuan">
+<meta property="article:tag" content="Superconductor">
+<meta property="article:tag" content="QuantumGeometry">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://example.com/assets/images/SC/multibandSC.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "多带超导的电磁响应与超流权重",
+  "url": "http://example.com/2026/11/29/2026-11-29-MultibandSC/",
+  "image": "http://example.com/assets/images/SC/multibandSC.png",
+  "datePublished": "2026-11-28T16:00:00.000Z",
+  "dateModified": "2026-11-29T03:54:42.745Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Yu-Xuan",
+      "url": "http://example.com/about"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/logo.png"><link rel="canonical" href="http://example.com/2026/11/29/2026-11-29-MultibandSC/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":true,"top_n_per_article":1,"unescape":true,"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":150,"languages":{"author":"作者: Yu-Xuan","link":"链接: ","source":"来源: Yu-Xuan's Blog","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'medium_zoom',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#f54966","bgDark":"#1f1f1f","position":"bottom-right"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '多带超导的电磁响应与超流权重',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 7.3.0"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (false) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="web_bg" style="background-color: #dbeffd;"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/logo.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">407</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">28</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">10</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 博客标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 博客分类</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于作者</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/assets/images/SC/multibandSC.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/logo.png" alt="Logo"><span class="site-name">Yu-Xuan's Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">多带超导的电磁响应与超流权重</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 博客标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 博客分类</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于作者</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">多带超导的电磁响应与超流权重</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-28T16:00:00.000Z" title="发表于 2026-11-29 00:00:00">2026-11-29</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-29T03:54:42.745Z" title="更新于 2026-11-29 11:54:42">2026-11-29</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Superconductor/">Superconductor</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">16.2k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>68分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;自上次更新已经过了&quot;,&quot;messageNext&quot;:&quot;天，文章内容可能已过时。&quot;,&quot;postUpdate&quot;:&quot;2026-11-29 11:54:42&quot;}" hidden></div><h1 id="多带超导的电磁响应与超流权重"><a href="#多带超导的电磁响应与超流权重" class="headerlink" title="多带超导的电磁响应与超流权重"></a>多带超导的电磁响应与超流权重</h1><p>这份笔记从真实电子的最小耦合出发，建立 Nambu 哈密顿量，再利用热平衡统计推导电流响应，把超流权重拆成动能梯度与配对梯度两部分，进而在正常态能带基底中展开准粒子、顶角及响应核。</p>
+<p>考虑一个周期晶格，每个晶胞有 $N$ 个轨道，晶胞数为 $N_c$。用希腊字母标记轨道，用向量 $\mathbf k$ 标记 Bloch 波矢。正常态轨道哈密顿量是 $N$ 阶厄米矩阵：$h_\sigma(\mathbf k)=h_\sigma^\dagger(\mathbf k)$，其中 $\sigma=\uparrow,\downarrow$。化学势已经包含在正常态矩阵中。例如一个轨道时，可以写成 $h(\mathbf k)=\epsilon(\mathbf k)-\mu_{\rm chem}$。后面作为方向指标的希腊字母表示 $x$、$y$、$z$ 等空间方向，与化学势无关。约定 $\partial_\mu\equiv\partial/\partial k_\mu$。我们采用自旋单态配对、无自旋轨道耦合，并选取满足以下正常态时间反演关系的轨道基底：$h_\uparrow(\mathbf k)=h_\downarrow^*(-\mathbf k)$。配对用轨道空间矩阵表示：$\Delta(\mathbf k)$。配对矩阵可以随波矢变化。计算响应时，保持所选的平均场配对构型不变，电磁场通过正常态动能的最小耦合引入。也就是说，本笔记求固定配对构型的 BdG 平均场响应，暂不自洽求解外场引起的配对振幅和相位变化。</p>
+<p>区分三种求和或取迹操作：</p>
+<ul>
+<li>$\sum_{\mathbf k}$：对完整布里渊区中的波矢作未归一化求和。</li>
+<li>$\int_{\mathbf k}\equiv N_c^{-1}\sum_{\mathbf k}$：每晶胞归一化的波矢求和。</li>
+<li>$\operatorname{Tr}$：对轨道与粒子空穴矩阵指标取迹。</li>
+</ul>
+<p>热力学极限中，归一化波矢求和可以写成布里渊区积分。若迹带有 Fock 下标，则表示对多体量子态求和。电荷为 $q$ 的粒子满足</p>
+<script type="math/tex; mode=display">
+\mathbf p\longrightarrow\mathbf p-q\mathbf A.</script><p>电子电荷为 $q=-e$，其中 $e&gt;0$，因此电子的机械动量是 $\mathbf p+e\mathbf A$。在连续单轨道模型中，对应</p>
+<script type="math/tex; mode=display">
+\hat h(\mathbf A)=\frac{(\hat{\mathbf p}+e\mathbf A)^2}{2m}-\mu_{\rm chem}.</script><p>为简化 Bloch 波矢表示，定义</p>
+<script type="math/tex; mode=display">
+{\mathbf a\equiv\frac{q\mathbf A}{\hbar}=-\frac{e\mathbf A}{\hbar}.}</script><p>于是电子块使用</p>
+<script type="math/tex; mode=display">
+{h_\sigma(\mathbf k)\longrightarrow h_\sigma(\mathbf k-\mathbf a).}</script><p>两种自旋的真实电子电荷完全相同，因此两种自旋都遵循负 $\mathbf a$ 平移。后面空穴块中出现相反方向，来自基底变换和算符重排。采用如下从实空间到动量空间的傅里叶变换</p>
+<script type="math/tex; mode=display">
+c_{\mathbf r\alpha}=\frac1{\sqrt{N_c}}\sum_{\mathbf k}
+e^{i\mathbf k\cdot\mathbf r}c_{\mathbf k\alpha}.</script><p>一个从位置 $\mathbf r+\boldsymbol\delta$ 到 $\mathbf r$ 的跳跃项写成</p>
+<script type="math/tex; mode=display">
+\sum_{\mathbf r,\boldsymbol\delta,\alpha\beta}
+t_{\alpha\beta}(\boldsymbol\delta)
+c^\dagger_{\mathbf r\alpha}c_{\mathbf r+\boldsymbol\delta,\beta}.</script><p>其 Bloch 矩阵为</p>
+<script type="math/tex; mode=display">
+h_{\alpha\beta}(\mathbf k)
+=\sum_{\boldsymbol\delta}t_{\alpha\beta}(\boldsymbol\delta)
+e^{i\mathbf k\cdot\boldsymbol\delta},</script><p>其中也可以包括与波矢无关的在位能和化学势。对于均匀矢势，跳跃获得 Peierls 相位：</p>
+<script type="math/tex; mode=display">
+t_{\alpha\beta}(\boldsymbol\delta)
+\longrightarrow
+t_{\alpha\beta}(\boldsymbol\delta)e^{-i\mathbf a\cdot\boldsymbol\delta}.</script><p>于是</p>
+<script type="math/tex; mode=display">
+\sum_{\boldsymbol\delta}t_{\alpha\beta}(\boldsymbol\delta)
+e^{-i\mathbf a\cdot\boldsymbol\delta}e^{i\mathbf k\cdot\boldsymbol\delta}
+=h_{\alpha\beta}(\mathbf k-\mathbf a).</script><p>这里使用的 Bloch 基底已固定了轨道位置的相位约定。如果改用显式包含胞内位置相位的基底，电流顶角也必须作相应变换。</p>
+<p>接下来将动能项和配对项统一写成 Nambu 矩阵。先用电子算符写出动能项：</p>
+<script type="math/tex; mode=display">
+\hat{\mathcal H}_{\rm kin}(\mathbf a)
+=\sum_{\mathbf k,\sigma}\sum_{\alpha\beta}
+c^\dagger_{\mathbf k\sigma,\alpha}
+[h_\sigma(\mathbf k-\mathbf a)]_{\alpha\beta}
+c_{\mathbf k\sigma,\beta}.</script><p>配对项写成</p>
+<script type="math/tex; mode=display">
+\hat{\mathcal H}_{\rm pair}
+=\sum_{\mathbf k,\alpha\beta}
+\left[
+c^\dagger_{\mathbf k\uparrow,\alpha}
+\Delta_{\alpha\beta}(\mathbf k)
+c^\dagger_{-\mathbf k\downarrow,\beta}
++\mathrm{H.c.}\right].</script><p>这里先区分配对的相对动量与质心动量，明确为什么配对函数依赖波矢，却不能直接照搬电子动能的动量替换。设两个电子的波矢分别为 $\mathbf k_1$、$\mathbf k_2$，定义相对波矢 $\mathbf k=(\mathbf k_1-\mathbf k_2)/2$ 和质心波矢 $\mathbf Q=\mathbf k_1+\mathbf k_2$。反过来，</p>
+<script type="math/tex; mode=display">
+\mathbf k_1=\mathbf k+\frac{\mathbf Q}{2},
+\qquad
+\mathbf k_2=-\mathbf k+\frac{\mathbf Q}{2}.
+\label{eq:bdg:pair-relative-center-momenta}</script><p>前面的配对项选择了 $\mathbf k_1=\mathbf k$、$\mathbf k_2=-\mathbf k$，即质心波矢 $\mathbf Q=0$。所以 $\Delta(\mathbf k)$ 中的 $\mathbf k$ 是相对波矢，描述库珀对内部的配对结构，并不是库珀对整体运动的波矢。这里各个“动量”变量均用波矢表示，实际动量还要乘 $\hbar$。也可以从实空间看出这一区别。设两个电子的位置为 $\mathbf r_1,\mathbf r_2$，定义中心坐标 $\mathbf R=(\mathbf r_1+\mathbf r_2)/2$ 和相对坐标 $\mathbf r=\mathbf r_1-\mathbf r_2$，则</p>
+<script type="math/tex; mode=display">
+\mathbf k_1\cdot\mathbf r_1+\mathbf k_2\cdot\mathbf r_2
+=\mathbf Q\cdot\mathbf R+\mathbf k\cdot\mathbf r.</script><p>因此 $\mathbf Q$ 与中心位置 $\mathbf R$ 共轭，$\mathbf k$ 与内部相对位置 $\mathbf r$ 共轭。例如，均匀的非局域配对可以依赖电子间距，其傅里叶变换就会产生 $\Delta(\mathbf k)$ 的波矢依赖，而不要求质心波矢非零。对均匀矢势，两个真实电子都遵循同一个最小耦合 $\mathbf k_s\to\mathbf k_s-\mathbf a$。分别求差与求和</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\mathbf k_{\rm rel}&\longrightarrow
+\frac{(\mathbf k_1-\mathbf a)-(\mathbf k_2-\mathbf a)}2=\mathbf k,\\
+\mathbf Q&\longrightarrow
+(\mathbf k_1-\mathbf a)+(\mathbf k_2-\mathbf a)=\mathbf Q-2\mathbf a.
+\end{aligned}
+\label{eq:bdg:pair-minimal-coupling}</script><p>两个电子受到相同的动量平移，因此平移量在相对动量中抵消，在质心动量中相加。不能仅因配对函数含有 $\mathbf k$，就将它替换成 $\Delta(\mathbf k-\mathbf a)$。均匀场下的这个计算也不意味着空间变化的电磁场不能影响配对的内部结构。</p>
+<p>配对场本身仍然带电，并会参与电磁响应。为了看到这一点，可以把配对矩阵写成 $\Delta(\mathbf R,\mathbf k)=e^{i\theta(\mathbf R)}\Delta_0(\mathbf k)$，其中 $\theta$ 是整体凝聚相位。若 $\theta(\mathbf R)=\mathbf Q\cdot\mathbf R$，它对应质心波矢 $\mathbf Q$；一般缓变相位则由 $\nabla\theta$ 描述局部相位扭转。在规范变换 $\mathbf A\to\mathbf A+\nabla\chi$ 下，电子算符变为 $c(\mathbf r)\to e^{iq\chi(\mathbf r)/\hbar}c(\mathbf r)$。为使配对项保持不变，两点配对场必须变换为</p>
+<script type="math/tex; mode=display">
+\Delta(\mathbf r_1,\mathbf r_2)
+\longrightarrow
+\exp\!\left[\frac{iq}{\hbar}\bigl(\chi(\mathbf r_1)+\chi(\mathbf r_2)\bigr)\right]
+\Delta(\mathbf r_1,\mathbf r_2).</script><p>局域配对时，两点重合；非局域配对在规范函数于配对尺度上缓慢变化时，也可近似使用中心位置的相位。此时整体配对相位变为 $\theta\to\theta+2q\chi/\hbar$，而 $\mathbf a\to\mathbf a+(q/\hbar)\nabla\chi$，因此</p>
+<script type="math/tex; mode=display">
+\nabla\theta-2\mathbf a
+=\nabla\theta+\frac{2e}{\hbar}\mathbf A
+\label{eq:bdg:gauge-invariant-pair-gradient}</script><p>在规范变换下保持不变。因子 $2$ 对应两个电子的总电荷 $2q=-2e$。这说明电磁场与凝聚相位共同决定库珀对的整体运动。</p>
+<blockquote>
+<p>本笔记的响应计算是在选定规范后，保持配对构型不变，再改变外场。这个条件固定了配对振幅、相位及其空间分布；它不等于声称配对场没有电磁耦合。即使配对块暂时不变，动能块和完整格林函数仍会随外场改变，因而产生电流响应。若允许配对构型随外场重新调整，还需要另外自洽求解配对振幅与相位的变化。</p>
+</blockquote>
+<p>再加上固定配对构型的凝聚能常数，便得到多体平均场哈密顿量。配对项同时包含两个产生算符或两个湮灭算符，不能仅用普通电子的数守恒二次型表示。为将它也组织成矩阵二次型，定义</p>
+<script type="math/tex; mode=display">
+\Psi_{\mathbf k}=
+\begin{pmatrix}
+c_{1\mathbf k\uparrow}\\
+\vdots\\
+c_{N\mathbf k\uparrow}\\
+c^\dagger_{1,-\mathbf k\downarrow}\\
+\vdots\\
+c^\dagger_{N,-\mathbf k\downarrow}
+\end{pmatrix}.</script><p>后半部分由电子产生算符组成，在 Nambu 表象中将它们视为空穴湮灭算符。这样定义的分量仍满足标准的费米反对易关系。注意矩阵左侧的行向量是</p>
+<script type="math/tex; mode=display">
+\Psi^\dagger_{\mathbf k}
+=\left(c^\dagger_{\mathbf k\uparrow},\ c_{-\mathbf k\downarrow}\right).</script><p>因此矩阵右下块对应的算符顺序是“电子湮灭算符在左、电子产生算符在右”，这与原来的电子动能顺序相反。将自旋向下电子项的求和波矢改名为 $-\mathbf k$：</p>
+<script type="math/tex; mode=display">
+\hat{\mathcal H}_{\downarrow}(\mathbf a)
+=\sum_{\mathbf k,\alpha\beta}
+c^\dagger_{-\mathbf k\downarrow,\alpha}
+[h_\downarrow(-\mathbf k-\mathbf a)]_{\alpha\beta}
+c_{-\mathbf k\downarrow,\beta}.</script><p>使用</p>
+<script type="math/tex; mode=display">
+c^\dagger_\alpha c_\beta
+=\delta_{\alpha\beta}-c_\beta c^\dagger_\alpha,</script><p>对任意轨道矩阵 $M$ 有</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\sum_{\alpha\beta}c^\dagger_\alpha M_{\alpha\beta}c_\beta
+&=\operatorname{tr}M
+-\sum_{\alpha\beta}c_\beta M_{\alpha\beta}c^\dagger_\alpha=\operatorname{tr}M
+-\sum_{\alpha\beta}c_\alpha(M^T)_{\alpha\beta}c^\dagger_\beta.
+\end{aligned}</script><p>第二行只对求和指标重新命名，没有做新的算符交换。因此 Nambu 右下块必定是 $-h_\downarrow^T(-\mathbf k-\mathbf a)$。正常态矩阵厄米，所以 $h_\downarrow^T=h_\downarrow^*$。再用正常态时间反演关系，并将其自变量取为 $\mathbf k+\mathbf a$：</p>
+<script type="math/tex; mode=display">
+h_\downarrow^*(-\mathbf k-\mathbf a)
+=h_\uparrow(\mathbf k+\mathbf a).</script><p>于是完整有场矩阵是</p>
+<script type="math/tex; mode=display">
+{
+H(\mathbf k,\mathbf a)=
+\begin{pmatrix}
+h(\mathbf k-\mathbf a)&\Delta(\mathbf k)\\
+\Delta^\dagger(\mathbf k)&-h(\mathbf k+\mathbf a)
+\end{pmatrix},
+\qquad h\equiv h_\uparrow.}
+\label{eq:bdg:field-hamiltonian}</script><p>矩阵前的负号来自费米算符重排；括号内出现 $+\mathbf a$，则是因为基底中使用了负动量电子的产生算符，并利用了正常态的时间反演关系。这里只调用零场正常态函数之间的关系，不要求有场体系本身保持时间反演对称。写成 Nambu 二次型后，还需要保留算符重排产生的常数项，并明确基底的计数方式。完整的多体哈密顿量为</p>
+<script type="math/tex; mode=display">
+\hat{\mathcal H}(\mathbf a)
+=\sum_{\mathbf k}\Psi^\dagger_{\mathbf k}
+H(\mathbf k,\mathbf a)\Psi_{\mathbf k}+C(\mathbf a),\qquad C(\mathbf a)=E_{\rm cond}
++\sum_{\mathbf k}\operatorname{tr}h_\downarrow(-\mathbf k-\mathbf a).</script><p>这个常数项用于补回算符重排后产生的迹。在周期布里渊区积分中，常数项中的动量平移可以通过积分变量替换去掉。因此，在固定配对的条件下，它对外场的一阶、二阶导数均不额外贡献电流响应，后面省略这部分导数时使用的就是这个事实。采用当前基底并对完整布里渊区求和时，不需要额外乘一个整体因子二分之一。将二次型展开，向上与向下电子各出现一次，配对项及其共轭也各出现一次。如果换用同时含两种自旋电子及两种自旋空穴的冗余基底，则要重新处理整体二分之一和自旋块计数，不能在当前结果中直接补上一个二分之一。</p>
+<hr>
+<p>取偶对称的抛物线色散：$\xi(\mathbf k)=\hbar^2|\mathbf k|^2/(2m)-\mu_{\rm chem}$。负动量处的真实电子能量是 $\xi(-\mathbf k-\mathbf a)=\xi(\mathbf k+\mathbf a)$。将真实电子占据算符改为空穴占据算符：</p>
+<script type="math/tex; mode=display">
+\xi(\mathbf k+\mathbf a)c^\dagger_{-\mathbf k\downarrow}c_{-\mathbf k\downarrow}
+=\xi(\mathbf k+\mathbf a)
+-\xi(\mathbf k+\mathbf a)c_{-\mathbf k\downarrow}c^\dagger_{-\mathbf k\downarrow}.</script><p>因此，空穴块的矩阵元就是在平移后的波矢处计算色散，再取负值。矩阵元前的负号表示用“缺少一个电子”来计数能量，并不表示真实电子多了一种负动能。一般多轨道模型的矩阵元未必都是波矢的偶函数，仍须使用前面的重排与时间反演推导。</p>
+<h2 id="电流顶角与超流响应"><a href="#电流顶角与超流响应" class="headerlink" title="电流顶角与超流响应"></a>电流顶角与超流响应</h2><p>定义轨道空间的导数矩阵</p>
+<script type="math/tex; mode=display">
+v_\mu=\partial_\mu h,\qquad w_{\mu\nu}=\partial_\mu\partial_\nu h</script><p>对有场矩阵的两个对角块分别展开</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+&h(\mathbf k-\mathbf a)
+=h-\sum_\mu a_\mu v_\mu
++\frac12\sum_{\mu\nu}a_\mu a_\nu w_{\mu\nu}+O(a^3),\\
+-&h(\mathbf k+\mathbf a)
+=-h-\sum_\mu a_\mu v_\mu
+-\frac12\sum_{\mu\nu}a_\mu a_\nu w_{\mu\nu}+O(a^3).
+\end{aligned}</script><p>于是</p>
+<script type="math/tex; mode=display">
+{\color{blue}
+H(\mathbf a)=H_0-\sum_\mu a_\mu V_\mu
++\frac12\sum_{\mu\nu}a_\mu a_\nu M_{\mu\nu}+O(a^3),}
+\label{eq:bdg:field-expansion}</script><script type="math/tex; mode=display">
+H_0=\begin{pmatrix}h&\Delta\\\Delta^\dagger&-h\end{pmatrix},
+\qquad
+V_\mu=\begin{pmatrix}v_\mu&0\\0&v_\mu\end{pmatrix},
+\qquad
+M_{\mu\nu}=\begin{pmatrix}w_{\mu\nu}&0\\0&-w_{\mu\nu}\end{pmatrix}.</script><p>这里 $V$ 称为电流或速度顶角；$M$ 称为逆质量顶角。后者在晶格中通常是动量相关的矩阵，名称不表示它必定等于一个常数质量的倒数。外场导数给出</p>
+<script type="math/tex; mode=display">
+-\left.\frac{\partial H}{\partial a_\mu}\right|_0=V_\mu,
+\qquad
+\left.\frac{\partial^2H}{\partial a_\mu\partial a_\nu}\right|_0=M_{\mu\nu}.</script><blockquote>
+<p>为什么速度顶角不能直接等于完整动量导数?</p>
+</blockquote>
+<p>将无外场矩阵拆成动能与配对</p>
+<script type="math/tex; mode=display">
+H_0=H_{\rm kin}+H_{\rm pair},
+\qquad
+H_{\rm kin}=\begin{pmatrix}h&0\\0&-h\end{pmatrix},
+\qquad
+H_{\rm pair}=\begin{pmatrix}0&\Delta\\\Delta^\dagger&0\end{pmatrix}.</script><p>粒子空穴空间矩阵定义为</p>
+<script type="math/tex; mode=display">
+\tau_z=\begin{pmatrix}I_N&0\\0&-I_N\end{pmatrix},
+\qquad \tau_z^2=I_{2N}.</script><p>动能的一阶动量导数上下异号，乘一次粒子空穴矩阵后才与电流顶角一致</p>
+<script type="math/tex; mode=display">
+{\color{blue}V_\mu=\tau_z\partial_\mu H_{\rm kin}.}
+\label{eq:bdg:velocity-vertex}</script><p>二阶动量导数则直接与质量顶角一致：</p>
+<script type="math/tex; mode=display">
+{M_{\mu\nu}=\partial_\mu\partial_\nu H_{\rm kin}.}
+\label{eq:bdg:mass-vertex}</script><p>完整动量导数还包括配对梯度；外场顶角来自当前选定的动能最小耦合，因此两者不能直接混同。选取动能部分并不意味着在描述体系的格林函数中删除配对。可以把两个不同条件并排写清楚：</p>
+<script type="math/tex; mode=display">
+\left.\frac{\partial\Delta(\mathbf k)}{\partial a_\mu}\right|_{\mathbf k}=0,
+\qquad
+\frac{\partial\Delta(\mathbf k)}{\partial k_\mu}\ \text{可以不为零}.</script><p>第一个条件是在固定 $\mathbf k$ 和配对构型时，对外场取偏导；第二个是在同一个构型中，比较不同相对波矢处的配对值。因此固定配对场并不要求 $\Delta$ 与相对波矢无关。</p>
+<p>可以将这里的固定构型记为 $\Delta_0$。计算中使用的巨正则势是 $\Omega(\mathbf a;\Delta_0)$，其中分号强调 $\Delta_0$ 在外场求导时作为给定参数。若另求随外场变化的自洽构型 $\Delta_{\mathbf a}$，则要考虑复合函数 $\Omega(\mathbf a;\Delta_{\mathbf a})$。二者对外场的求导条件不同，不能仅从固定构型的偏导为零，推出自洽解的变化也为零。</p>
+<p>这也解释了为什么后面的动量分部积分仍会产生配对梯度：$G$ 含有完整的 $\Delta_0(\mathbf k)$，所以对 $\mathbf k$ 求导时必须保留 $\partial_\mu\Delta_0$。它与暂不计算外场引起的配对调整是两回事。</p>
+<p>定义多体算符：</p>
+<script type="math/tex; mode=display">
+\hat J_\mu^p=\sum_{\mathbf k}\Psi^\dagger_{\mathbf k}V_\mu\Psi_{\mathbf k},
+\qquad
+\hat{\mathcal M}_{\mu\nu}=\sum_{\mathbf k}\Psi^\dagger_{\mathbf k}M_{\mu\nu}\Psi_{\mathbf k}.</script><p>多体哈密顿量展开为</p>
+<script type="math/tex; mode=display">
+\hat{\mathcal H}(\mathbf a)=\hat{\mathcal H}_0
+-\sum_\mu a_\mu\hat J_\mu^p
++\frac12\sum_{\mu\nu}a_\mu a_\nu\hat{\mathcal M}_{\mu\nu}+O(a^3).</script><p>与 $\mathbf a$ 共轭的总电流算符为</p>
+<script type="math/tex; mode=display">
+\hat J_\mu(\mathbf a)=-\frac{\partial\hat{\mathcal H}}{\partial a_\mu}
+=\hat J_\mu^p-\sum_\nu a_\nu\hat{\mathcal M}_{\mu\nu}+O(a^2).</script><p>下面通过巨正则势对外场的二阶导数定义超流权重。采用巨正则系综，并令玻尔兹曼常数为一</p>
+<script type="math/tex; mode=display">
+\beta=\frac1T,
+\qquad
+\mathcal Z(\mathbf a)=\operatorname{Tr}_{\rm Fock}
+ e^{-\beta\hat{\mathcal H}(\mathbf a)},
+\qquad
+\Omega(\mathbf a)=-\frac1\beta\ln\mathcal Z(\mathbf a).</script><p>配分函数是对所有多体态的求和，与有限维矩阵迹不同。化学势和温度在外场求导中保持固定。在零场无平衡电流的构型附近定义二次能量代价：</p>
+<script type="math/tex; mode=display">
+\frac{\Omega(\mathbf a)}{N_c}
+=\frac{\Omega(0)}{N_c}
++\frac12\sum_{\mu\nu}D_{\mu\nu}a_\mu a_\nu+O(a^3).</script><p>因此</p>
+<script type="math/tex; mode=display">
+{D_{\mu\nu}=\left.\frac1{N_c}
+\frac{\partial^2\Omega}{\partial a_\mu\partial a_\nu}\right|_0.}
+\label{eq:bdg:stiffness-definition}</script><p>对应的共轭电流密度为</p>
+<script type="math/tex; mode=display">
+j_\mu=-\frac1{N_c}\frac{\partial\Omega}{\partial a_\mu}
+=-\sum_\nu D_{\mu\nu}a_\nu+O(a^2).</script><p>这说明 $D$ 是外场或相位扭转的能量刚度。这里计算的是保持相位扭转约束时的能量曲率；从电磁响应理解时，对应静态横向长波极限。若允许凝聚态相位完全松弛，可由规范变换消去的均匀矢势就不能直接等同于这里固定相位扭转的扰动。也不能把这一极限与先取零波矢再取零频率的电导极限混同。当前电流以 $\mathbf a$ 为共轭变量。若恢复与物理矢势共轭的电荷电流，需乘变量变换因子：$j^{\rm charge}_\mu=(q/\hbar)j_\mu$，相应的响应核为 $K^{\rm charge}_{\mu\nu}=(q^2/\hbar^2)D_{\mu\nu}$，这只是单位和变量约定的转换。</p>
+<p>为计算这个二阶导数，先求热平衡平均值对外场的响应。一般情况下，哈密顿量与其外场导数不对易。正确恒等式为</p>
+<script type="math/tex; mode=display">
+\frac{\partial e^{-\beta\hat{\mathcal H}}}{\partial a_\nu}
+=-\int_0^\beta d\tau\,
+e^{-(\beta-\tau)\hat{\mathcal H}}
+\frac{\partial\hat{\mathcal H}}{\partial a_\nu}
+e^{-\tau\hat{\mathcal H}}.</script><p>对多体态取迹，使用迹的循环性质，积分中的各项具有相同的迹，因此</p>
+<script type="math/tex; mode=display">
+\frac{\partial\mathcal Z}{\partial a_\nu}
+=-\beta\mathcal Z
+\left\langle\frac{\partial\hat{\mathcal H}}{\partial a_\nu}\right\rangle.</script><p>将它代入巨正则势的定义</p>
+<script type="math/tex; mode=display">
+{\frac{\partial\Omega}{\partial a_\mu}
+=\left\langle\frac{\partial\hat{\mathcal H}}{\partial a_\mu}\right\rangle.}</script><p>对任意可能依赖外场的算符 $O$，求导既作用于算符，也作用于热权重和配分函数分母，得到</p>
+<script type="math/tex; mode=display">
+\frac{\partial\langle\hat O\rangle}{\partial a_\nu}
+=\left\langle\frac{\partial\hat O}{\partial a_\nu}\right\rangle
+-\int_0^\beta d\tau\,
+\left[\left\langle
+\frac{\partial\hat{\mathcal H}}{\partial a_\nu}(\tau)\hat O(0)
+\right\rangle
+-\left\langle\frac{\partial\hat{\mathcal H}}{\partial a_\nu}\right\rangle
+\langle\hat O\rangle\right].</script><p>虚时间演化定义为 $\hat O(\tau)=e^{\tau\hat{\mathcal H}}\hat Oe^{-\tau\hat{\mathcal H}}$。方括号内是连接关联，即扣除两个独立平均值的乘积。将 $O$ 取为哈密顿量的一阶导数，并回到零场：</p>
+<script type="math/tex; mode=display">
+\left.\frac{\partial\hat{\mathcal H}}{\partial a_\mu}\right|_0=-\hat J_\mu^p,
+\qquad
+\left.\frac{\partial^2\hat{\mathcal H}}{\partial a_\mu\partial a_\nu}\right|_0
+=\hat{\mathcal M}_{\mu\nu}.</script><p>于是</p>
+<script type="math/tex; mode=display">
+{
+D_{\mu\nu}=\frac1{N_c}\langle\hat{\mathcal M}_{\mu\nu}\rangle_0
+-\frac1{N_c}\int_0^\beta d\tau\,
+\langle T_\tau\hat J_\mu^p(\tau)\hat J_\nu^p(0)\rangle_{0,c}.}
+\label{eq:bdg:thermal-response}</script><p>利用虚时间周期性，可以在静态关联积分中交换两个电流算符的顺序。因此，所得响应与巨正则势二阶导数一样，在交换方向指标后保持不变。将第一项叫作抗磁项，第二项叫作顺磁项：</p>
+<script type="math/tex; mode=display">
+T_{\mu\nu}\equiv\frac1{N_c}\langle\hat{\mathcal M}_{\mu\nu}\rangle_0,
+\qquad
+\Pi_{\mu\nu}\equiv-\frac1{N_c}\int_0^\beta d\tau\,
+\langle T_\tau\hat J_\mu^p(\tau)\hat J_\nu^p(0)\rangle_{0,c}.</script><p>这里的“磁”指轨道电流响应，不是另加的自旋 Zeeman 响应。</p>
+<p>接下来用 Nambu 格林函数计算抗磁项和电流关联函数。</p>
+<p>定义</p>
+<script type="math/tex; mode=display">
+G_{ab}(\tau,\mathbf k)
+=-\langle T_\tau\Psi_{\mathbf k,a}(\tau)
+\Psi^\dagger_{\mathbf k,b}(0)\rangle_0.</script><p>本式中的小写 $a$、$b$ 是矩阵指标，包含轨道和粒子空穴标签，与粗体的外场变量区分。虚时间排序将较晚的费米算符放在左侧，交换两个费米算符时附带负号。令虚时间从负值趋近于零：</p>
+<script type="math/tex; mode=display">
+G_{ab}(0^-,\mathbf k)
+=\langle\Psi^\dagger_{\mathbf k,b}\Psi_{\mathbf k,a}\rangle_0.</script><p>格林函数满足反周期条件：$G(\tau+\beta)=-G(\tau)$。反周期条件要求 $e^{-i\omega_n\beta}=-1$，因此 $\omega_n=(2n+1)\pi/\beta$，其中 $n\in\mathbb Z$。展开为</p>
+<script type="math/tex; mode=display">
+G(\tau,\mathbf k)=\frac1\beta\sum_n
+e^{-i\omega_n\tau}G(i\omega_n,\mathbf k).</script><p>对于二次哈密顿量，Nambu 算符的虚时间演化满足</p>
+<script type="math/tex; mode=display">
+\partial_\tau\Psi_{\mathbf k}(\tau)=-H_0(\mathbf k)\Psi_{\mathbf k}(\tau)</script><p>时间排序在零时刻有跳变，求导时产生由反对易关系确定的、含单位矩阵的 $\delta$ 项。因此</p>
+<script type="math/tex; mode=display">
+[-\partial_\tau I-H_0(\mathbf k)]G(\tau,\mathbf k)
+=\delta(\tau)I.</script><p>傅里叶变换后</p>
+<script type="math/tex; mode=display">
+[i\omega_n I-H_0(\mathbf k)]G(i\omega_n,\mathbf k)=I</script><p>于是</p>
+<script type="math/tex; mode=display">
+{G(i\omega_n,\mathbf k)=[i\omega_nI-H_0(\mathbf k)]^{-1}.}
+\label{eq:bdg:green-resolvent}</script><p>这是整个矩阵的逆，不能逐元素取倒数。它始终保留完整配对矩阵。任意轨道与粒子空穴矩阵 $O$ 对应的双线性算符满足</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\langle\Psi^\dagger O\Psi\rangle
+&=\sum_{ab}O_{ab}\langle\Psi^\dagger_a\Psi_b\rangle=\sum_{ab}O_{ab}G_{ba}(0^-)=\operatorname{Tr}[OG(0^-)].
+\end{aligned}</script><p>另一方面，傅里叶展开给出</p>
+<script type="math/tex; mode=display">
+G(0^-)=\frac1\beta\sum_n e^{i\omega_n0^+}G(i\omega_n).</script><p>将 $O$ 取为质量顶角，得到</p>
+<script type="math/tex; mode=display">
+{T_{\mu\nu}
+=\frac1\beta\sum_n\int_{\mathbf k}
+e^{i\omega_n0^+}\operatorname{Tr}[M_{\mu\nu}G(i\omega_n,\mathbf k)].}
+\label{eq:bdg:diamagnetic-response}</script><p>微小时间因子规定等时求和的取法。当前质量顶角上下块的迹相抵，领先的高频项也相抵；后文将按这一等时约定省略微小时间因子。</p>
+<p>对于二次型费米哈密顿量，可以利用 Wick 定理将四点平均拆成二点平均的乘积。对两个双线性算符，先减去两个双线性算符各自取平均后相乘的非连接部分，剩下的收缩连接着两组算符。对于当前自旋单态、无自旋混合的约化 Nambu 基底，配对关联已经包含在 Nambu 格林函数的非对角块中。在当前基底和配对条件下，不需要再单独添加 Nambu 湮灭算符之间的关联项。写出指标，在正虚时间区间有</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+&\langle T_\tau
+\Psi^\dagger_a(\tau)\Psi_b(\tau)
+\Psi^\dagger_c(0)\Psi_d(0)\rangle_c=\langle\Psi^\dagger_a(\tau)\Psi_d(0)\rangle
+\langle\Psi_b(\tau)\Psi^\dagger_c(0)\rangle=-G_{da}(-\tau)G_{bc}(\tau).
+\end{aligned}</script><p>最后的负号可以直接从两个 $G$ 的定义核对：第二个二点平均等于负的 $G$；第一个二点平均涉及负虚时间，时间排序时交换一次费米算符，因而等于 $G(-\tau)$，前面不再有负号。乘上两个顶角的矩阵元并对指标求和：</p>
+<script type="math/tex; mode=display">
+{
+\langle T_\tau(\Psi^\dagger A\Psi)(\tau)
+(\Psi^\dagger B\Psi)(0)\rangle_c
+=-\operatorname{Tr}[A G(\tau)B G(-\tau)].}</script><p>这是两个格林函数乘积出现的原因。分别展开</p>
+<script type="math/tex; mode=display">
+G(\tau)=\frac1\beta\sum_n e^{-i\omega_n\tau}G_n,
+\qquad
+G(-\tau)=\frac1\beta\sum_m e^{i\omega_m\tau}G_m.</script><p>时间积分给出</p>
+<script type="math/tex; mode=display">
+\int_0^\beta d\tau\,e^{-i(\omega_n-\omega_m)\tau}
+=\beta\delta_{nm}.</script><p>两个傅里叶展开各带一个 $1/\beta$，时间积分产生一个 $\beta$，相乘后只剩 $1/\beta$：</p>
+<script type="math/tex; mode=display">
+\int_0^\beta d\tau\,
+\langle T_\tau\hat J_\mu^p(\tau)\hat J_\nu^p(0)\rangle_c
+=-\frac1\beta\sum_n\sum_{\mathbf k}
+\operatorname{Tr}[V_\mu G_nV_\nu G_n].</script><p>均匀外场的顶角不改变波矢，因此只剩一次波矢求和。顺磁项的定义前面还有一个负号，两者相抵。使用迹的循环性质，得到</p>
+<script type="math/tex; mode=display">
+{\Pi_{\mu\nu}
+=\frac1\beta\sum_n\int_{\mathbf k}
+\operatorname{Tr}[G_nV_\mu G_nV_\nu].}
+\label{eq:bdg:paramagnetic-response}</script><p>迹的循环性质只允许循环移动因子，不能随意交换矩阵。为什么写成加号却可产生负的贡献？一个能级的简单求和就能说明：</p>
+<script type="math/tex; mode=display">
+\frac1\beta\sum_n\frac1{(i\omega_n-E)^2}=f'(E),
+\qquad f(E)=\frac1{e^{\beta E}+1},</script><p>$f’(E)=-\beta e^{\beta E}/(1+e^{\beta E})^2\le0$。因此两个格林函数的频率求和并不是正数的求和。表达式前面的加号不表示顺磁项一定为正。将抗磁与顺磁两部分相加：</p>
+<script type="math/tex; mode=display">
+{
+D_{\mu\nu}=T_{\mu\nu}+\Pi_{\mu\nu}
+=\frac1\beta\sum_n\int_{\mathbf k}
+\operatorname{Tr}\left[
+M_{\mu\nu}G+GV_\mu GV_\nu
+\right].}
+\label{eq:bdg:full-response}</script><p>这个表达式中，抗磁项来自哈密顿量显式的二阶外场依赖，顺磁项来自两个一次外场耦合所产生的状态响应。所有矩阵均在零外场计算，$G$ 中仍保留配对。定义动能梯度</p>
+<script type="math/tex; mode=display">
+K_\nu\equiv\partial_\nu H_{\rm kin}=\tau_zV_\nu</script><p>质量顶角因此满足 $M_{\mu\nu}=\partial_\mu K_\nu$，抗磁项改写为</p>
+<script type="math/tex; mode=display">
+T_{\mu\nu}=\frac1\beta\sum_n\int_{\mathbf k}
+\operatorname{Tr}[{\color{blue}G\partial_\mu K_\nu}].</script><p>对矩阵乘积求导：</p>
+<script type="math/tex; mode=display">
+\partial_\mu\operatorname{Tr}[GK_\nu]
+={\color{blue}\operatorname{Tr}[(\partial_\mu G)K_\nu]
++\operatorname{Tr}[G\partial_\mu K_\nu]}.</script><p>周期布里渊区的全导数积分为零。例如沿一个方向</p>
+<script type="math/tex; mode=display">
+\int_{-\pi}^{\pi}dk_\mu\,\partial_\mu F
+=F(k_\mu=\pi)-F(k_\mu=-\pi)=0.</script><p>于是</p>
+<script type="math/tex; mode=display">
+T_{\mu\nu}=-\frac1\beta\sum_n\int_{\mathbf k}
+\operatorname{Tr}[{\color{blue}(\partial_\mu G)K_\nu}].</script><p>负号来自分部积分，不来自新的费米交换。这里的周期性是在选定且一致的轨道基底下使用的；有限离散网格要通过相应数值收敛检验来实现积分恒等式。为继续化简抗磁项，需要计算完整格林函数的动量导数。从矩阵恒等式开始：$GG^{-1}=I$。求动量导数，再右乘 $G$</p>
+<script type="math/tex; mode=display">
+(\partial_\mu G)G^{-1}+G(\partial_\mu G^{-1})=0\qquad \Longrightarrow\qquad  \partial_\mu G=-G(\partial_\mu G^{-1})G.</script><p>由于求导时 Matsubara 频率不变，有 $\partial_\mu G^{-1}=-\partial_\mu H_0$。因此</p>
+<script type="math/tex; mode=display">
+{\partial_\mu G={\color{blue}G(\partial_\mu H_0)G}.}
+\label{eq:bdg:green-momentum-derivative}</script><p>代回抗磁项：</p>
+<script type="math/tex; mode=display">
+{T_{\mu\nu}
+=-\frac1\beta\sum_n\int_{\mathbf k}
+\operatorname{Tr}[{\color{blue}G(\partial_\mu H_0)G}(\partial_\nu H_{\rm kin})].}
+\label{eq:bdg:diamagnetic-integration}</script><p>第一个哈密顿量导数是完整的，因为它来自完整 $G$ 的导数；第二个是纯动能的，因为它来自原来的质量顶角。这一区别决定了下一步必须保留配对梯度。</p>
+<p>现在将完整哈密顿量的动量导数分成动能梯度和配对梯度两部分。无场哈密顿量满足 $H_0=H_{\rm kin}+H_{\rm pair}$。定义配对梯度矩阵</p>
+<script type="math/tex; mode=display">
+Q_\mu\equiv\partial_\mu H_{\rm pair}
+=\begin{pmatrix}
+0&\partial_\mu\Delta\\
+\partial_\mu\Delta^\dagger&0
+\end{pmatrix}.</script><p>由式 $(\ref{eq:bdg:velocity-vertex})$，动能梯度等于粒子空穴矩阵乘速度顶角，于是</p>
+<script type="math/tex; mode=display">
+{\partial_\mu H_0=\tau_zV_\mu+Q_\mu.}
+\label{eq:bdg:hamiltonian-gradient}</script><p>这一步是精确的矩阵分块求导，没有假定配对很弱，也没有假定配对与波矢无关。代入上节的结果$(\ref{eq:bdg:diamagnetic-integration})$有</p>
+<script type="math/tex; mode=display">
+T_{\mu\nu}=-\frac1\beta\sum_n\int_{\mathbf k}
+\operatorname{Tr}[{\color{teal}G(\tau_zV_\mu+Q_\mu)G}{\color{blue}\tau_zV_\nu}].</script><p>展开：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+T_{\mu\nu}={}&-\frac1\beta\sum_n\int_{\mathbf k}
+\operatorname{Tr}[G\tau_zV_\mu G\tau_zV_\nu]-\frac1\beta\sum_n\int_{\mathbf k}
+\operatorname{Tr}[GQ_\mu G\tau_zV_\nu].
+\end{aligned}</script><p>再加上原来的顺磁项，按是否显含配对梯度分组</p>
+<script type="math/tex; mode=display">
+{D_{\mu\nu}=D^{\rm kin}_{\mu\nu}+D^\Delta_{\mu\nu},}</script><script type="math/tex; mode=display">
+{
+D^{\rm kin}_{\mu\nu}
+=\frac1\beta\sum_n\int_{\mathbf k}
+\operatorname{Tr}[GV_\mu GV_\nu-G\tau_zV_\mu G\tau_zV_\nu],}
+\label{eq:bdg:kinetic-gradient-response}</script><script type="math/tex; mode=display">
+{
+D^\Delta_{\mu\nu}
+=-\frac1\beta\sum_n\int_{\mathbf k}
+\operatorname{Tr}\left[
+G\begin{pmatrix}
+0&\partial_\mu\Delta\\
+\partial_\mu\Delta^\dagger&0
+\end{pmatrix}G\tau_zV_\nu\right].}
+\label{eq:bdg:pair-gradient-response}</script><p>式 $(\ref{eq:bdg:kinetic-gradient-response})$ 和式 $(\ref{eq:bdg:pair-gradient-response})$ 均使用完整的超导格林函数，因此均依赖配对。这个分解按显式梯度作用于动能还是配对来分类，不是正常态与超导态的区分，也不是常规与几何响应的区分。如果轨道表象配对矩阵为波矢常数，就有 $\partial_\mu\Delta=0\Rightarrow D^\Delta_{\mu\nu}=0$。但动能梯度部分仍可以非零，因为其中的完整 $G$ 仍包含配对。若以后变到能带表象，基矢本身也会随波矢变化；能带表象中配对系数为常数，不足以推出轨道表象配对梯度为零。</p>
+<h2 id="超流响应的能带表象"><a href="#超流响应的能带表象" class="headerlink" title="超流响应的能带表象"></a>超流响应的能带表象</h2><p>前面的响应表达式都在轨道表象中。接下来区分带内运动与带间相干转移，考察它们如何进入响应。为此，先对正常态矩阵建立本征基，再用它展开完整超导态。电子空间的正常态本征方程为</p>
+<script type="math/tex; mode=display">
+h(\mathbf k)|i(\mathbf k)\rangle
+=\varepsilon_i(\mathbf k)|i(\mathbf k)\rangle,
+\qquad i=1,\ldots,N.</script><p>先定义用于构造空穴基矢的正常态矩阵，此处暂不加 BdG 空穴块前的负号：</p>
+<script type="math/tex; mode=display">
+\bar h(\mathbf k)\equiv h_\downarrow^*(-\mathbf k),
+\qquad
+\bar h|\bar i\rangle=\bar\varepsilon_i|\bar i\rangle.</script><p>这里的 $\bar h$ 与 BdG 空穴块 $-\bar h$ 要区分开。前者的本征值是 $\bar\varepsilon_i$，而无配对时，空穴块对应的能量是 $-\bar\varepsilon_i$。在当前时间反演对称的条件下，$\bar h=h$，可以用一一对应的能带编号并选择匹配的相位规范，使 $\bar\varepsilon_i=\varepsilon_i$、$|\bar i\rangle=|i\rangle$。仍保留横杠标签，是为了记录矩阵元来自电子还是空穴子空间。若分别改变两套基矢的相位，矩阵元的形式也会相应变换，不能在任意独立相位规范下无条件逐项令它们相等。</p>
+<p>令两套本征矢分别构成酉矩阵</p>
+<script type="math/tex; mode=display">
+U_+=(|1\rangle,\ldots,|N\rangle),
+\qquad U_-=(|\bar1\rangle,\ldots,|\bar N\rangle),
+\qquad
+\mathcal U=\begin{pmatrix}U_+&0\\0&U_-\end{pmatrix}.</script><p>任意已有算符变到这个基底时，使用普通的酉变换：$O^b=\mathcal U^\dagger O\mathcal U$。上标 $b$ 表示正常态能带基底。在每个固定波矢处，酉变换不改变算符乘积的迹。例如插入 $\mathcal U\mathcal U^\dagger=I$ 并使用迹的循环性：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\operatorname{Tr}[GAGB]
+&=\operatorname{Tr}[\mathcal U^\dagger GAGB\mathcal U]\\
+&=\operatorname{Tr}[(\mathcal U^\dagger G\mathcal U)
+(\mathcal U^\dagger A\mathcal U)
+(\mathcal U^\dagger G\mathcal U)
+(\mathcal U^\dagger B\mathcal U)]\\
+&=\operatorname{Tr}[G^bA^bG^bB^b].
+\end{aligned}</script><p>这个操作只是改变表示，没有对波矢求导，因此不额外产生基矢导数。只有随后对随波矢变化的基矢或已变换矩阵求导时，才需要处理联络项。具体地，正常态块被对角化，而配对块仍保留：</p>
+<script type="math/tex; mode=display">
+H_0^b=\mathcal U^\dagger H_0\mathcal U
+=\begin{pmatrix}
+\operatorname{diag}(\varepsilon_1,\ldots,\varepsilon_N)&U_+^\dagger\Delta U_-\\
+U_-^\dagger\Delta^\dagger U_+&-\operatorname{diag}(\bar\varepsilon_1,\ldots,\bar\varepsilon_N)
+\end{pmatrix}.</script><p>因此，选择正常态能带基底只完成了动能的对角化。要得到超导准粒子，还需要求解包含配对块的完整矩阵的本征态。这两次对角化的目的不同。</p>
+<p>定义粒子空穴空间的两个单位向量</p>
+<script type="math/tex; mode=display">
+|+\rangle=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad | -\rangle=\begin{pmatrix}0\\1\end{pmatrix}.</script><p>由它们构成两组完整 Nambu 基矢：</p>
+<script type="math/tex; mode=display">
+|+,i\rangle=|+\rangle\otimes|i\rangle,
+\qquad |-,\bar i\rangle=|-\rangle\otimes|\bar i\rangle.</script><p>现在设完整超导矩阵的本征方程为</p>
+<script type="math/tex; mode=display">
+H_0|\psi_a\rangle=E_a|\psi_a\rangle,
+\qquad a=1,\ldots,2N.</script><p>这里 $i$ 是正常态能带编号，$a$ 是 BdG 本征态编号。两组基矢合起来满足完备关系：</p>
+<script type="math/tex; mode=display">
+I_{2N}=\sum_i\left(|+,i\rangle\langle+,i|
++|-,\bar i\rangle\langle-,\bar i|\right).</script><p>把这个单位算符作用到任意 $|\psi_a\rangle$ 上，就得到</p>
+<script type="math/tex; mode=display">
+|\psi_a\rangle=\sum_i\left[
+|+,i\rangle\langle+,i|\psi_a\rangle
++|-,\bar i\rangle\langle-,\bar i|\psi_a\rangle\right].</script><p>将两个投影各记为一个展开系数，便得到</p>
+<script type="math/tex; mode=display">
+{\color{teal}
+|\psi_a\rangle=\sum_{i=1}^N
+\left(\phi^+_{ai}|+,i\rangle+\phi^-_{ai}|-,\bar i\rangle\right).}
+\label{eq:bdg:wavefunction-expansion}</script><p>展开系数就是投影：$\phi^+_{ai}=\langle+,i|\psi_a\rangle$ 和 $\phi^-_{ai}=\langle-,\bar i|\psi_a\rangle$。归一化要求</p>
+<script type="math/tex; mode=display">
+\sum_i\left(|\phi^+_{ai}|^2+|\phi^-_{ai}|^2\right)=1.</script><p>两组系数分别记录一个 Bogoliubov 准粒子在各个正常态能带上的电子与空穴成分。一般的准粒子可以同时混合多个正常态能带；此时不能先假定每个本征态只对应一条正常态能带。</p>
+<p>完整超导矩阵厄米，其本征态构成完备正交基：</p>
+<script type="math/tex; mode=display">
+\sum_a|\psi_a\rangle\langle\psi_a|=I,
+\qquad
+H_0=\sum_aE_a|\psi_a\rangle\langle\psi_a|.</script><p>逆矩阵作用在一个本征态上时，只会把该态乘上相应能量分母的倒数：</p>
+<script type="math/tex; mode=display">
+(i\omega_nI-H_0)^{-1}|\psi_a\rangle
+=\frac{|\psi_a\rangle}{i\omega_n-E_a}.</script><p>因此格林函数的谱表示为</p>
+<script type="math/tex; mode=display">
+{G(i\omega_n,\mathbf k)
+=\sum_{a=1}^{2N}\frac{|\psi_a\rangle\langle\psi_a|}{i\omega_n-E_a}.}
+\label{eq:bdg:green-spectral}</script><p>为了看清系数及其复共轭的位置，先在式 $(\ref{eq:bdg:green-spectral})$ 两侧分别投影到正常态能带基矢。用 $|\sigma,i\rangle$ 统一表示电子基矢或带横杠的空穴基矢：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+(G^b)^{\sigma\sigma'}_{ij}
+&=\langle\sigma,i|G|\sigma',j\rangle=\sum_a\frac{\langle\sigma,i|\psi_a\rangle
+\langle\psi_a|\sigma',j\rangle}{i\omega_n-E_a}=\sum_a\frac{\phi^\sigma_{ai}
+(\phi^{\sigma'}_{aj})^*}{i\omega_n-E_a}.
+\end{aligned}</script><p>这里 $\sigma,\sigma’=+,-$。当粒子空穴标签为 $-$ 时，本式中的 $i$、$j$ 代表对应的带横杠空穴基矢。注意分子中第一个系数不取复共轭，第二个取复共轭，这是由外积的顺序决定的。</p>
+<p>先将速度算符变换到能带基底，轨道表象的电流顶角在粒子空穴空间分块对角，基变换后仍然如此：</p>
+<script type="math/tex; mode=display">
+{
+V^b_\mu=\begin{pmatrix}
+v^b_\mu&0\\0&\bar v^b_\mu
+\end{pmatrix},
+\qquad
+(v^b_\mu)_{ij}\equiv V^{ij}_\mu,
+\quad(\bar v^b_\mu)_{ij}\equiv\bar V^{ij}_\mu.}
+\label{eq:bdg:band-velocity}</script><p>电子矩阵元定义为 $V^{ij}_\mu=\langle i|\partial_\mu h|j\rangle$。不能因为能带基底中的 $h$ 对角，就直接将速度写成能量的对角导数；基底本身随波矢变化。下面从本征方程出发，明确基矢变化产生的项：$h|j\rangle=\varepsilon_j|j\rangle$。对动量求导并使用乘积法则</p>
+<script type="math/tex; mode=display">
+(\partial_\mu h)|j\rangle+h|\partial_\mu j\rangle
+=(\partial_\mu\varepsilon_j)|j\rangle
++\varepsilon_j|\partial_\mu j\rangle.</script><p>左乘 $\langle i|$。由于 $h$ 厄米且本征值实数，有 $\langle i|h=\varepsilon_i\langle i|$，因此上式可写成</p>
+<script type="math/tex; mode=display">
+\langle i|\partial_\mu h|j\rangle
++\varepsilon_i\langle i|\partial_\mu j\rangle
+=(\partial_\mu\varepsilon_j)\delta_{ij}
++\varepsilon_j\langle i|\partial_\mu j\rangle.</script><p>把左边第二项移到右边</p>
+<script type="math/tex; mode=display">
+\langle i|\partial_\mu h|j\rangle
+=\delta_{ij}\partial_\mu\varepsilon_j
++(\varepsilon_j-\varepsilon_i)\langle i|\partial_\mu j\rangle.</script><p>正交关系的导数为</p>
+<script type="math/tex; mode=display">
+\partial_\mu\langle i|j\rangle=0
+\quad\Longrightarrow\quad
+\langle i|\partial_\mu j\rangle=-\langle\partial_\mu i|j\rangle.</script><p>故速度算符在能带表象中表示为</p>
+<script type="math/tex; mode=display">
+{V^{ij}_\mu
+=\delta_{ij}\partial_\mu\varepsilon_i
++(\varepsilon_i-\varepsilon_j)\langle\partial_\mu i|j\rangle.}
+\label{eq:bdg:interband-velocity}</script><p>在空穴空间中，对 $\bar h$ 的本征方程作同样的求导，得到</p>
+<script type="math/tex; mode=display">
+{\bar V^{ij}_\mu
+=\delta_{ij}\partial_\mu\bar\varepsilon_i
++(\bar\varepsilon_i-\bar\varepsilon_j)
+\langle\partial_\mu\bar i|\bar j\rangle.}
+\label{eq:bdg:hole-band-velocity}</script><p>这里没有额外乘一个负号：空穴电流顶角的符号已经在最小耦合的展开中确定。不要再把 BdG 空穴能量的负号重复加到顶角上。</p>
+<blockquote>
+<p>带内与带间速度的含义</p>
+</blockquote>
+<p>当两个指标相同时，速度就是正常态色散的导数；若恢复普通速度单位，还要除以约化普朗克常数。指标不同时，矩阵元反映 Bloch 本征态随动量变化时，本征态在其他能带方向上的变化分量。电子的矩阵元与算符组合为 $V^{ij}_\mu c^\dagger_{i\mathbf k\uparrow}c_{j\mathbf k\uparrow}$。它湮灭 $j$ 带电子、产生 $i$ 带电子。空穴块中对应的算符项为 $\bar V^{ij}_\mu c_{i,-\mathbf k\downarrow}c^\dagger_{j,-\mathbf k\downarrow}$。这表示空穴由 $j$ 到 $i$；用电子描述时，对应电子沿相反方向转移。讨论响应时，这些矩阵元是外场耦合的顶角，不是无场体系存在耗散跃迁的速率。两种顶角均厄米，满足 $V^{ij}_\mu=(V^{ji}_\mu)^<em>$、$\bar V^{ij}_\mu=(\bar V^{ji}_\mu)^</em>$。在电子与空穴基矢的相位选择相互匹配时，可以进一步令两个顶角矩阵相同；为追踪过程，以下仍保留电子与空穴标签。单个带间矩阵元依赖能带相位规范，最终的完整响应才须保持规范不变。</p>
+<p>配对矩阵及其动量梯度也需要在同一基底中表示。轨道表象的配对矩阵将空穴参考空间映射到电子参考空间。定义能带配对系数：$\Delta^b_{ij}\equiv\langle i|\Delta|\bar j\rangle$，对应的矩阵写法为 $\Delta^b=U_+^\dagger\Delta U_-$。分别在 $\Delta$ 左右插入各自空间的单位算符：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\Delta
+&=\left(\sum_i|i\rangle\langle i|\right)
+\Delta\left(\sum_j|\bar j\rangle\langle\bar j|\right)=\sum_{ij}|i\rangle
+\underbrace{\langle i|\Delta|\bar j\rangle}_{\Delta^b_{ij}}
+\langle\bar j|.
+\end{aligned}</script><p>因此可以重建原矩阵</p>
+<script type="math/tex; mode=display">
+{\Delta=\sum_{ij}\Delta^b_{ij}|i\rangle\langle\bar j|.}
+\label{eq:bdg:pair-reconstruction}</script><p>相同能带标签描述带内配对，不同标签描述带间配对。这个区分基于正常态能带，而非原来的轨道标签。式 $(\ref{eq:bdg:pair-reconstruction})$ 中，系数、左边基矢和右边基矢一般都依赖波矢。逐项求导得</p>
+<script type="math/tex; mode=display">
+{
+\partial_\mu\Delta=\sum_{ij}\left[
+(\partial_\mu\Delta^b_{ij})|i\rangle\langle\bar j|
++\Delta^b_{ij}|\partial_\mu i\rangle\langle\bar j|
++\Delta^b_{ij}|i\rangle\langle\partial_\mu\bar j|
+\right].}
+\label{eq:bdg:pair-gradient-expansion}</script><p>进一步投影为能带矩阵元，定义 $q^{ij}_\mu\equiv\langle i|\partial_\mu\Delta|\bar j\rangle$。为了避免把求和指标与外部指标混淆，先把待投影表达式中的两个求和指标改成 $p,r$。三项分别是</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+q^{ij}_\mu={}&\sum_{pr}(\partial_\mu\Delta^b_{pr})
+{\color{blue}\langle i|p\rangle}{\color{magenta}\langle\bar r|\bar j\rangle}+\sum_{pr}\Delta^b_{pr}
+\langle i|\partial_\mu p\rangle{\color{blue}\langle\bar r|\bar j\rangle}+\sum_{pr}\Delta^b_{pr}
+{\color{blue}\langle i|p\rangle}\langle\partial_\mu\bar r|\bar j\rangle.
+\end{aligned}</script><p>第一项的两个内积分别给出 $\delta_{ip}$ 和 $\delta_{rj}$，故只剩 $\partial_\mu\Delta^b_{ij}$。第二项用 $\delta_{rj}$ 消去 $r$ 求和；第三项用 $\delta_{ip}$ 消去 $p$ 求和。把第三项剩余的求和指标重新命名为 $p$，就得到</p>
+<script type="math/tex; mode=display">
+{
+q^{ij}_\mu=\partial_\mu\Delta^b_{ij}
++\sum_p\left[
+\langle i|\partial_\mu p\rangle\Delta^b_{pj}
++\Delta^b_{ip}\langle\partial_\mu\bar p|\bar j\rangle
+\right].}
+\label{eq:bdg:pair-gradient-projected}</script><p>这里 $q$ 是配对梯度矩阵元，不是前面最小耦合中表示电荷的 $q$；本式总是带方向与能带指标。为避免混淆，后面不再使用电荷符号参与计算。这说明即使能带配对系数为波矢常数，轨道配对的梯度也未必消失。两个基矢导数项反映了基底随波矢的变化。若定义两个反厄米的联络矩阵</p>
+<script type="math/tex; mode=display">
+(\mathcal A^+_\mu)_{ip}=\langle i|\partial_\mu p\rangle,
+\qquad
+(\mathcal A^-_\mu)_{pj}=\langle\bar p|\partial_\mu\bar j\rangle,</script><p>则同一个结果可以紧凑写成</p>
+<script type="math/tex; mode=display">
+q_\mu=\partial_\mu\Delta^b+\mathcal A^+_\mu\Delta^b
+-\Delta^b\mathcal A^-_\mu.</script><p>最后一个负号可逐项核对：</p>
+<script type="math/tex; mode=display">
+\partial_\mu\langle\bar p|\bar j\rangle=0
+\quad\Longrightarrow\quad
+\langle\partial_\mu\bar p|\bar j\rangle
+=-\langle\bar p|\partial_\mu\bar j\rangle
+=-(\mathcal A^-_\mu)_{pj}.</script><p>因此，空穴基矢的导数对应右乘空穴联络矩阵的一项，并带有负号。这是移动基底中的协变导数形式：必须补偿两套基矢的旋转，才能得到轨道算符导数的正确投影。</p>
+<p>配对梯度在完整能带 Nambu 空间中因此为</p>
+<script type="math/tex; mode=display">
+Q^b_\mu=\begin{pmatrix}0&q_\mu\\q_\mu^\dagger&0\end{pmatrix}.</script><p>将各顶角写成能带矩阵元后，可以利用格林函数的谱表示完成频率求和。对任意两个与内部频率无关的顶角 $A$、$B$，将式 $(\ref{eq:bdg:green-spectral})$ 代入</p>
+<script type="math/tex; mode=display">
+\operatorname{Tr}[GAGB]
+=\sum_{ab}\frac{
+\langle\psi_a|A|\psi_b\rangle
+\langle\psi_b|B|\psi_a\rangle}
+{(i\omega_n-E_a)(i\omega_n-E_b)}.</script><p>用到了外积取迹的性质：</p>
+<script type="math/tex; mode=display">
+\operatorname{Tr}[|a\rangle\langle a|A|b\rangle\langle b|B]
+=\langle a|A|b\rangle\langle b|B|a\rangle.</script><p>能量不相等时</p>
+<script type="math/tex; mode=display">
+\frac1{(i\omega_n-E_a)(i\omega_n-E_b)}
+=\frac1{E_a-E_b}\left[
+\frac1{i\omega_n-E_a}-\frac1{i\omega_n-E_b}\right].</script><p>这里可以直接从一个独立费米能级理解一次分母的求和。一个能量为 $E$ 的模只有空态和占据态，热平衡占据数为</p>
+<script type="math/tex; mode=display">
+\langle d^\dagger d\rangle
+=\frac{0\cdot1+1\cdot e^{-\beta E}}{1+e^{-\beta E}}
+=\frac1{e^{\beta E}+1}\equiv f(E).</script><p>其格林函数是 $g_E(i\omega_n)=(i\omega_n-E)^{-1}$。由前面的负侧等时关系 $g_E(0^-)=\langle d^\dagger d\rangle$，可得</p>
+<script type="math/tex; mode=display">
+\frac1\beta\sum_n\frac{e^{i\omega_n0^+}}{i\omega_n-E}=f(E).</script><p>将两个能量的一次分母求和相减，便得到分式拆分后的分子。相减后的表达式在高频时按频率平方的倒数衰减，因此不再依赖单项求和中可能出现的能量无关常数。于是定义</p>
+<script type="math/tex; mode=display">
+{
+L_{ab}\equiv\frac1\beta\sum_n
+\frac1{(i\omega_n-E_a)(i\omega_n-E_b)}
+=\begin{cases}
+\displaystyle\frac{f(E_a)-f(E_b)}{E_a-E_b},&E_a\ne E_b,\\[6pt]
+f'(E_a),&E_a=E_b.
+\end{cases}}
+\label{eq:bdg:thermal-kernel}</script><p>相等能量时的结果可由差商直接得到。令 $E_b=E_a+\eta$，则</p>
+<script type="math/tex; mode=display">
+\frac{f(E_a)-f(E_b)}{E_a-E_b}
+=\frac{f(E_a)-f(E_a+\eta)}{-\eta}
+=\frac{-\eta f'(E_a)+O(\eta^2)}{-\eta}
+\longrightarrow f'(E_a).</script><p>所以相等能量时使用的是导数极限，不是删除该项或令其为零。即使 $a$、$b$ 表示不同本征态，只要能量相等，也要取这个极限。热核 $L_{ab}$ 是实数，交换 $a$、$b$ 后不变；由于费米函数单调递减，还有 $L_{ab}\le0$。于是</p>
+<script type="math/tex; mode=display">
+{\frac1\beta\sum_n\operatorname{Tr}[GAGB]
+=\sum_{ab}L_{ab}
+\langle\psi_a|A|\psi_b\rangle
+\langle\psi_b|B|\psi_a\rangle.}
+\label{eq:bdg:spectral-trace}</script><p>这样，响应被写成热核与两个顶角矩阵元的乘积：热核由占据数和能量差决定，顶角矩阵元则描述准粒子态之间的耦合。先把第一个顶角矩阵元完整展开。每个顶角有两个正常态能带指标和两个粒子空穴指标：</p>
+<script type="math/tex; mode=display">
+\langle\psi_a|A|\psi_b\rangle
+=\sum_{ij}\sum_{\sigma_1\sigma_2}
+\phi^{\sigma_1*}_{ai}
+A^{\sigma_1\sigma_2}_{ij}\phi^{\sigma_2}_{bj}.</script><p>第二个顶角同理，但准粒子态的顺序相反：</p>
+<script type="math/tex; mode=display">
+\langle\psi_b|B|\psi_a\rangle
+=\sum_{lm}\sum_{\sigma_3\sigma_4}
+\phi^{\sigma_3*}_{bl}
+B^{\sigma_3\sigma_4}_{lm}\phi^{\sigma_4}_{am}.</script><p>将这两个式子相乘，再代入式 $(\ref{eq:bdg:spectral-trace})$，与顶角无关的部分正好是热核乘四个展开系数。将这部分记为：</p>
+<script type="math/tex; mode=display">
+{
+C^{\sigma_1\sigma_2\sigma_3\sigma_4}_{ijlm}
+\equiv\sum_{ab}L_{ab}
+\phi^{\sigma_1*}_{ai}\phi^{\sigma_2}_{bj}
+\phi^{\sigma_3*}_{bl}\phi^{\sigma_4}_{am}.}
+\label{eq:bdg:coherence-coefficient}</script><p>四个正负号依次对应第一个顶角的行、列子空间，以及第二个顶角的行、列子空间。四个能带指标也按相同顺序排列。它并不是额外物理假设，只是对谱分解中反复出现的系数乘积做缩写。若 $A$、$B$ 的相应矩阵元分别为 $A^{\sigma_1\sigma_2}_{ij},\; B^{\sigma_3\sigma_4}_{lm}$，式 $(\ref{eq:bdg:spectral-trace})$ 就成为</p>
+<script type="math/tex; mode=display">
+\frac1\beta\sum_n\operatorname{Tr}[GAGB]
+=\sum_{ijlm}\sum_{\sigma_1\sigma_2\sigma_3\sigma_4}
+C^{\sigma_1\sigma_2\sigma_3\sigma_4}_{ijlm}
+A^{\sigma_1\sigma_2}_{ij}B^{\sigma_3\sigma_4}_{lm}.
+\label{eq:bdg:general-band-trace}</script><p>每个波矢都有自己的系数张量，相关波矢标签在本节暂时省略。</p>
+<h3 id="动能梯度响应的能带表示"><a href="#动能梯度响应的能带表示" class="headerlink" title="动能梯度响应的能带表示"></a>动能梯度响应的能带表示</h3><p>将前面的动能梯度表达式变到能带基底</p>
+<script type="math/tex; mode=display">
+D^{\rm kin}_{\mu\nu}=\int_{\mathbf k}\frac1\beta\sum_n
+\operatorname{Tr}[G^bV^b_\mu G^bV^b_\nu
+-G^b\tau_zV^b_\mu G^b\tau_zV^b_\nu].</script><p>这里的 $\sigma=+,-$ 是粒子／空穴标签，与前面真实电子的自旋标签 $\uparrow,\downarrow$ 不同。引入一个只记录正负号的数值记号：$s_+=1$、$s_-=-1$。它就是 $\tau_z$ 在两个子空间中的本征值：</p>
+<script type="math/tex; mode=display">
+\tau_z|\sigma,i\rangle=s_\sigma|\sigma,i\rangle,
+\qquad
+(\tau_z)^{\sigma_1\rho}_{il}
+=s_{\sigma_1}\delta_{\sigma_1\rho}\delta_{il}.</script><p>电子顶角与空穴顶角分别记为 $W^{ij}_{\mu,+}=V^{ij}_\mu$、$W^{ij}_{\mu,-}=\bar V^{ij}_\mu$。$W$ 负责选择对应的速度块；$s$ 只负责乘上粒子空穴矩阵时的符号。这些记号只用于区分矩阵块和符号，没有引入新的物理假设。直接把两个分块矩阵相乘，可以看到这个符号的来源</p>
+<script type="math/tex; mode=display">
+\tau_zV^b_\mu
+=\begin{pmatrix}I_N&0\\0&-I_N\end{pmatrix}
+\begin{pmatrix}v^b_\mu&0\\0&\bar v^b_\mu\end{pmatrix}
+=\begin{pmatrix}v^b_\mu&0\\0&-\bar v^b_\mu\end{pmatrix}.</script><p>在矩阵元 $(V^b_\mu)^{\sigma_1\sigma_2}_{ij}$ 中，$(\sigma_1,i)$ 是行指标，$(\sigma_2,j)$ 是列指标。速度顶角分块对角，所以必须有 $\sigma_1=\sigma_2$ 才可能非零，这由 Kronecker 符号筛选。左乘 $\tau_z$ 对行起作用，故符号写成 $s_{\sigma_1}$。逐指标相乘为</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+(\tau_zV^b_\mu)^{\sigma_1\sigma_2}_{ij}
+&=\sum_{\rho,l}(\tau_z)^{\sigma_1\rho}_{il}
+(V^b_\mu)^{\rho\sigma_2}_{lj}\\
+&=\sum_{\rho,l}s_{\sigma_1}
+\delta_{\sigma_1\rho}\delta_{il}
+\delta_{\rho\sigma_2}W^{lj}_{\mu,\rho}\\
+&=s_{\sigma_1}\delta_{\sigma_1\sigma_2}W^{ij}_{\mu,\sigma_1}.
+\end{aligned}</script><p>对照上下两个对角块，分别得到 $+V^{ij}_\mu$ 和 $-\bar V^{ij}_\mu$；两个非对角块仍为零。把两个顶角矩阵元汇总写成</p>
+<script type="math/tex; mode=display">
+(V^b_\mu)^{\sigma_1\sigma_2}_{ij}
+=\delta_{\sigma_1\sigma_2}W^{ij}_{\mu,\sigma_1},
+\qquad
+(\tau_zV^b_\mu)^{\sigma_1\sigma_2}_{ij}
+=s_{\sigma_1}\delta_{\sigma_1\sigma_2}W^{ij}_{\mu,\sigma_1}.</script><p>因此，第一个迹贡献系数 $1$，第二个迹贡献系数 $s_\sigma s_{\sigma’}$，展开后为</p>
+<script type="math/tex; mode=display">
+D^{\rm kin}_{\mu\nu}=\int_{\mathbf k}\sum_{ijlm}\sum_{\sigma\sigma'}
+C^{\sigma\sigma\sigma'\sigma'}_{ijlm}
+(1-s_\sigma s_{\sigma'})
+W^{ij}_{\mu,\sigma}W^{lm}_{\nu,\sigma'}.</script><p>两个迹相减产生的筛选因子就是 $1-s_\sigma s_{\sigma’}$。逐个代入四种子空间组合：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th style="text-align:center">第一个顶角</th>
+<th style="text-align:center">第二个顶角</th>
+<th style="text-align:center">筛选因子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">$+$</td>
+<td style="text-align:center">$+$</td>
+<td style="text-align:center">$1-(+1)(+1)=0$</td>
+</tr>
+<tr>
+<td style="text-align:center">$-$</td>
+<td style="text-align:center">$-$</td>
+<td style="text-align:center">$1-(-1)(-1)=0$</td>
+</tr>
+<tr>
+<td style="text-align:center">$+$</td>
+<td style="text-align:center">$-$</td>
+<td style="text-align:center">$1-(+1)(-1)=2$</td>
+</tr>
+<tr>
+<td style="text-align:center">$-$</td>
+<td style="text-align:center">$+$</td>
+<td style="text-align:center">$1-(-1)(+1)=2$</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>同一子空间时该因子为零，不同子空间时为二。因此同为电子顶角、同为空穴顶角的部分在这里相抵，保留的是一电子一空穴顶角：</p>
+<script type="math/tex; mode=display">
+D^{\rm kin}_{\mu\nu}=2\int_{\mathbf k}\sum_{ijlm}
+\left[
+C^{++--}_{ijlm}V^{ij}_\mu\bar V^{lm}_\nu
++C^{--++}_{ijlm}\bar V^{ij}_\mu V^{lm}_\nu
+\right].</script><p>这里的因子 $2$ 来自两个迹相减，不是额外的自旋简并因子。下面从定义出发，推导两种子空间排列对应的系数关系：</p>
+<script type="math/tex; mode=display">
+C^{--++}_{lmij}=\sum_{ab}L_{ab}
+\phi^{-*}_{al}\phi^-_{bm}\phi^{+*}_{bi}\phi^+_{aj}.</script><p>交换两个哑指标 $a\leftrightarrow b$，并使用 $L_{ba}=L_{ab}$</p>
+<script type="math/tex; mode=display">
+C^{--++}_{lmij}=\sum_{ab}L_{ab}
+\phi^{-*}_{bl}\phi^-_{am}\phi^{+*}_{ai}\phi^+_{bj}.</script><p>这些展开系数都是复数，不是算符，可以交换乘法顺序。因此 $C^{—++}_{lmij}=C^{++—}_{ijlm}$。在响应第二项中，同时将 $(i,j)$ 与 $(l,m)$ 互换名称：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\sum_{ijlm}C^{--++}_{ijlm}\bar V^{ij}_\mu V^{lm}_\nu
+&=\sum_{ijlm}C^{--++}_{lmij}\bar V^{lm}_\mu V^{ij}_\nu=\sum_{ijlm}C^{++--}_{ijlm}V^{ij}_\nu\bar V^{lm}_\mu.
+\end{aligned}</script><p>与第一项相加，就得到</p>
+<script type="math/tex; mode=display">
+{
+D^{\rm kin}_{\mu\nu}
+=2\int_{\mathbf k}\sum_{ijlm}C^{++--}_{ijlm}
+\left[V^{ij}_\mu\bar V^{lm}_\nu
++V^{ij}_\nu\bar V^{lm}_\mu\right].}
+\label{eq:bdg:band-kinetic-response}</script><p>这是前面动能梯度响应的完全展开，不需要假定配对仅限带内。表达式中两个速度顶角描述两次外场耦合，系数张量把它们连接到同一组超导准粒子态，并纳入电子空穴混合与热占据。至于某个组合能否进一步解释为特定的库珀对转移过程，要结合配对构型和非零展开系数分析，不能仅凭一个速度矩阵元就预先认定。</p>
+<h3 id="配对梯度响应的能带表示"><a href="#配对梯度响应的能带表示" class="headerlink" title="配对梯度响应的能带表示"></a>配对梯度响应的能带表示</h3><p>起点是</p>
+<script type="math/tex; mode=display">
+D^\Delta_{\mu\nu}=-\int_{\mathbf k}\frac1\beta\sum_n
+\operatorname{Tr}[G^bQ^b_\mu G^b\tau_zV^b_\nu].</script><p>配对梯度顶角只连接不同子空间：</p>
+<script type="math/tex; mode=display">
+Q^b_\mu=\begin{pmatrix}0&q_\mu\\q_\mu^\dagger&0\end{pmatrix},\qquad (Q^b_\mu)^{+-}_{ij}=q^{ij}_\mu,
+\qquad
+(Q^b_\mu)^{-+}_{ij}=(q^\dagger_\mu)_{ij}=(q^{ji}_\mu)^*.</script><p>第二个顶角则分块对角：$(\tau_zV^b_\nu)^{\sigma\sigma}_{lm}=s_\sigma W^{lm}_{\nu,\sigma}$。下面不省略子空间求和，逐步说明两个非零块怎样进入响应。先在式 $(\ref{eq:bdg:general-band-trace})$ 中取 $A=Q^b_\mu$、$B=\tau_zV^b_\nu$，并保留响应起点的整体负号：</p>
+<script type="math/tex; mode=display">
+D^\Delta_{\mu\nu}
+=-\int_{\mathbf k}\sum_{ijlm}
+\sum_{\sigma_1\sigma_2\sigma_3\sigma_4}
+C^{\sigma_1\sigma_2\sigma_3\sigma_4}_{ijlm}
+(Q^b_\mu)^{\sigma_1\sigma_2}_{ij}
+(\tau_zV^b_\nu)^{\sigma_3\sigma_4}_{lm}.</script><p>这里频率求和已经包含在系数 $C$ 中。第二个顶角的任意子空间矩阵元是</p>
+<script type="math/tex; mode=display">
+(\tau_zV^b_\nu)^{\sigma_3\sigma_4}_{lm}
+=s_{\sigma_3}\delta_{\sigma_3\sigma_4}
+W^{lm}_{\nu,\sigma_3}.</script><p>Kronecker 符号令 $\sigma_4=\sigma_3$，将这个共同标签记为 $\sigma$，于是</p>
+<script type="math/tex; mode=display">
+D^\Delta_{\mu\nu}
+=-\int_{\mathbf k}\sum_{ijlm}
+\sum_{\sigma_1\sigma_2\sigma}
+C^{\sigma_1\sigma_2\sigma\sigma}_{ijlm}
+(Q^b_\mu)^{\sigma_1\sigma_2}_{ij}
+ s_\sigma W^{lm}_{\nu,\sigma}.</script><p>这说明 $C$ 的后两个标签为何必定相同。再看第一个顶角：它的两个对角块为零，所以 $(\sigma_1,\sigma_2)$ 只能取 $(+,-)$ 或 $(-,+)$。将这两种情况分别写出：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+&\sum_{\sigma_1\sigma_2}
+C^{\sigma_1\sigma_2\sigma\sigma}_{ijlm}
+(Q^b_\mu)^{\sigma_1\sigma_2}_{ij}=C^{+-\sigma\sigma}_{ijlm}q^{ij}_\mu
++C^{-+\sigma\sigma}_{ijlm}(q^\dagger_\mu)_{ij}.
+\end{aligned}</script><p>因此完整响应是</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+D^\Delta_{\mu\nu}=-\int_{\mathbf k}\sum_{ijlm\sigma}
+\big[&C^{+-\sigma\sigma}_{ijlm}q^{ij}_\mu
+s_\sigma W^{lm}_{\nu,\sigma}+C^{-+\sigma\sigma}_{ijlm}(q^\dagger_\mu)_{ij}
+s_\sigma W^{lm}_{\nu,\sigma}\big].
+\end{aligned}</script><p>方括号的第一项来自配对梯度右上块 $q_\mu$，第二项来自左下块 $q_\mu^\dagger$。外面的 $\sigma$ 求和又分别包含电子与空穴两个对角块，因此若将它也展开，实际共有四项：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+D^\Delta_{\mu\nu}=-\int_{\mathbf k}\sum_{ijlm}\Big[
+&C^{+-++}_{ijlm}q^{ij}_\mu V^{lm}_\nu
+-C^{+---}_{ijlm}q^{ij}_\mu\bar V^{lm}_\nu\\
++&C^{-+++}_{ijlm}(q^\dagger_\mu)_{ij}V^{lm}_\nu
+-C^{-+--}_{ijlm}(q^\dagger_\mu)_{ij}\bar V^{lm}_\nu
+\Big].
+\end{aligned}</script><p>前两项由右上配对梯度块产生，后两项由左下块产生；每组中空穴速度前的负号均来自 $s_-=-1$。这一阶段没有把两个配对梯度块合并，所以还没有因子 $2$ 或取实部操作。也不能把 $q_\mu^\dagger$ 直接换成 $q_\mu$：一般配对梯度可以是复矩阵，厄米共轭既转置又取复共轭。下面证明这两组求和互为复共轭，再将它们合并。先取相干系数的复共轭。因为热核 $L_{ab}$ 是实数，</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\left(C^{+-\sigma\sigma}_{ijlm}\right)^*
+&=\sum_{ab}L_{ab}
+\phi^+_{ai}\phi^{-*}_{bj}\phi^\sigma_{bl}\phi^{\sigma*}_{am}\\
+&=\sum_{ab}L_{ab}
+\phi^{-*}_{aj}\phi^+_{bi}\phi^{\sigma*}_{bm}\phi^\sigma_{al}\\
+&=C^{-+\sigma\sigma}_{jiml}.
+\end{aligned}</script><p>第二行中交换了哑指标 $a,b$，并重新排列普通复数的乘积；第三行直接按系数的定义识别。速度顶角厄米，故 $(W^{lm}_{\nu,\sigma})^*=W^{ml}_{\nu,\sigma}$。把右上块贡献的完整求和暂记为 $S_{\mu\nu}$：</p>
+<script type="math/tex; mode=display">
+S_{\mu\nu}=\int_{\mathbf k}\sum_{ijlm\sigma}
+C^{+-\sigma\sigma}_{ijlm}q^{ij}_\mu
+s_\sigma W^{lm}_{\nu,\sigma}.</script><p>整体取复共轭时，每一个因子都要取共轭：</p>
+<script type="math/tex; mode=display">
+S^*_{\mu\nu}=\int_{\mathbf k}\sum_{ijlm\sigma}
+C^{-+\sigma\sigma}_{jiml}(q^{ij}_\mu)^*
+s_\sigma W^{ml}_{\nu,\sigma}.</script><p>再重新命名 $i\leftrightarrow j$、$l\leftrightarrow m$：</p>
+<script type="math/tex; mode=display">
+S^*_{\mu\nu}=\int_{\mathbf k}\sum_{ijlm\sigma}
+C^{-+\sigma\sigma}_{ijlm}(q^{ji}_\mu)^*
+s_\sigma W^{lm}_{\nu,\sigma}.</script><p>因为 $(q^{ji}_\mu)^<em>=(q_\mu^\dagger)_{ij}$，这正是左下块的贡献。故完整响应是 $-(S_{\mu\nu}+S_{\mu\nu}^</em>)=-2\operatorname{Re}S_{\mu\nu}$。因此两个共轭贡献合并为右上块贡献的两倍实部：</p>
+<script type="math/tex; mode=display">
+D^\Delta_{\mu\nu}=-2\operatorname{Re}
+\int_{\mathbf k}\sum_{ijlm\sigma}
+C^{+-\sigma\sigma}_{ijlm}{\color{blue}q^{ij}_\mu}
+s_\sigma W^{lm}_{\nu,\sigma}.</script><p>将电子、空穴两个情形写在同一式中</p>
+<script type="math/tex; mode=display">
+s_\sigma W^{lm}_{\nu,\sigma}
+=\delta_{+\sigma}V^{lm}_\nu
+-\delta_{-\sigma}\bar V^{lm}_\nu.</script><p>其中 Kronecker 符号在两个标签相同时为一，否则为零。于是代入式 $(\ref{eq:bdg:pair-gradient-projected})$，得到</p>
+<script type="math/tex; mode=display">
+{
+\begin{aligned}
+D^\Delta_{\mu\nu}={}&-2\operatorname{Re}\int_{\mathbf k}
+\sum_{ijlm\sigma}C^{+-\sigma\sigma}_{ijlm}
+\left(\delta_{+\sigma}V^{lm}_\nu
+-\delta_{-\sigma}\bar V^{lm}_\nu\right)\times{\color{blue}\left[
+\partial_\mu\Delta^b_{ij}
++\sum_p\left(
+\Delta^b_{ip}\langle\partial_\mu\bar p|\bar j\rangle
++\langle i|\partial_\mu p\rangle\Delta^b_{pj}
+\right)\right]}.
+\end{aligned}}
+\label{eq:bdg:band-pair-gradient-response}</script><p>这里有两个不同来源的符号：整体负号继承自早先抗磁项的分部积分；空穴速度前的负号来自第二个顶角中的粒子空穴矩阵。两倍实部则来自配对梯度两个厄米共轭块的合并。</p>
+<h2 id="仅有带内配对的超流响应"><a href="#仅有带内配对的超流响应" class="headerlink" title="仅有带内配对的超流响应"></a>仅有带内配对的超流响应</h2><p>设能带表象中的配对矩阵为对角矩阵，并将每条能带上的配对记为 $\Delta_i\equiv\Delta^b_{ii}$，即</p>
+<script type="math/tex; mode=display">
+\Delta^b_{ij}=\delta_{ij}\Delta_i.</script><p>这里 $\Delta_i$ 可以随 $\mathbf k$ 变化，也可以是复数。沿用电子与空穴基矢相位相互匹配的选择，有 $\bar\varepsilon_i=\varepsilon_i$。由于配对不连接不同正常态能带，重新排列基底后，完整 BdG 矩阵分成 $N$ 个互不耦合的二阶矩阵块</p>
+<script type="math/tex; mode=display">
+H_i=
+\begin{pmatrix}
+\varepsilon_i&\Delta_i\\
+\Delta_i^*&-\varepsilon_i
+\end{pmatrix},
+\qquad
+\text{基底为 }\bigl(|+,i\rangle,|-,\bar i\rangle\bigr).
+\label{eq:bdg:intraband-block}</script><p>不同块之间没有配对耦合，但外场的速度顶角仍然可以连接不同能带。对角化哈密顿量与计算电流矩阵元是两个不同的问题。设一个块的本征值为 $\mathcal E$。令特征行列式为零</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+0&=\det(H_i-\mathcal E I_2)=(\varepsilon_i-\mathcal E)(-\varepsilon_i-\mathcal E)-|\Delta_i|^2=\mathcal E^2-\varepsilon_i^2-|\Delta_i|^2.
+\end{aligned}</script><p>因此两条 BdG 分支为 $+E_i$ 和 $-E_i$，其中</p>
+<script type="math/tex; mode=display">
+E_i=\sqrt{\varepsilon_i^2+|\Delta_i|^2}.
+\label{eq:bdg:intraband-energy}</script><p>$\varepsilon_i$ 是相对于化学势的正常态能量，可以为正或负；$E_i$ 则按定义取非负值。以下先在 $E_i&gt;0$ 的位置计算。若存在零能节点，应从未化简的频率表达式或有限温度表达式取相应极限。将正能量本征矢写成列向量 $(u_i,v_i)^T$。本征方程给出</p>
+<script type="math/tex; mode=display">
+\begin{cases}
+\varepsilon_i u_i+\Delta_i v_i=E_i u_i,\\
+\Delta_i^*u_i-\varepsilon_i v_i=E_i v_i.
+\end{cases}</script><p>第二个方程可改写为</p>
+<script type="math/tex; mode=display">
+v_i=\frac{\Delta_i^*}{E_i+\varepsilon_i}u_i.</script><p>本征矢的整体相位不影响物理结果，可以选择 $u_i$ 为非负实数。再用归一化条件 $|u_i|^2+|v_i|^2=1$：</p>
+<script type="math/tex; mode=display">
+1=|u_i|^2\left[1+\frac{|\Delta_i|^2}{(E_i+\varepsilon_i)^2}\right].</script><p>由能谱关系，有 $|\Delta_i|^2=(E_i-\varepsilon_i)(E_i+\varepsilon_i)$，因此</p>
+<script type="math/tex; mode=display">
+1=|u_i|^2\left[1+\frac{E_i-\varepsilon_i}{E_i+\varepsilon_i}\right]
+=|u_i|^2\frac{2E_i}{E_i+\varepsilon_i}.</script><p>于是</p>
+<script type="math/tex; mode=display">
+u_i=\sqrt{\frac{E_i+\varepsilon_i}{2E_i}}
+=\frac1{\sqrt2}\sqrt{1+\frac{\varepsilon_i}{E_i}}.</script><p>再将它代入 $v_i$。把配对写成 $\Delta_i=|\Delta_i|e^{i\theta_i}$，可得</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+v_i
+&=\frac{\Delta_i^*}{\sqrt{2E_i(E_i+\varepsilon_i)}}=e^{-i\theta_i}\sqrt{\frac{E_i-\varepsilon_i}{2E_i}}.
+\end{aligned}</script><p>最终的相干因子为</p>
+<script type="math/tex; mode=display">
+u_i=\frac1{\sqrt2}\sqrt{1+\frac{\varepsilon_i}{E_i}},
+\qquad
+v_i=\frac1{\sqrt2}\frac{\Delta_i^*}{|\Delta_i|}
+\sqrt{1-\frac{\varepsilon_i}{E_i}}.
+\label{eq:bdg:intraband-coherence-factors}</script><p>这里 $v_i$ 的相位是配对相位的负值。这个复共轭由本征方程中左下角的 $\Delta_i^*$ 决定，不能任意省略。若 $\Delta_i=0$，相位比值本身没有定义，应直接使用无配对本征态或取连续极限，不必为零配对指定相位。</p>
+<p>与 $(u_i,v_i)^T$ 正交的归一化向量可以选择为 $(-v_i^<em>,u_i^</em>)^T$。直接作用哈密顿量：</p>
+<script type="math/tex; mode=display">
+H_i\begin{pmatrix}-v_i^*\\u_i^*\end{pmatrix}
+=\begin{pmatrix}-\varepsilon_i v_i^*+\Delta_i u_i^*\\
+-\Delta_i^*v_i^*-\varepsilon_i u_i^*\end{pmatrix}.</script><p>将正能量本征方程取复共轭，分别得到</p>
+<script type="math/tex; mode=display">
+\Delta_i u_i^*=(E_i+\varepsilon_i)v_i^*,
+\qquad
+\Delta_i^*v_i^*=(E_i-\varepsilon_i)u_i^*.</script><p>代入后，上下两个分量分别为 $E_i v_i^<em>$ 和 $-E_i u_i^</em>$，即</p>
+<script type="math/tex; mode=display">
+H_i\begin{pmatrix}-v_i^*\\u_i^*\end{pmatrix}
+=-E_i\begin{pmatrix}-v_i^*\\u_i^*\end{pmatrix}.</script><p>两个本征态因此为</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+|\psi_i^+\rangle&=u_i|+,i\rangle+v_i|-,\bar i\rangle,\\
+|\psi_i^-\rangle&=-v_i^*|+,i\rangle+u_i^*|-,\bar i\rangle.
+\end{aligned}
+\label{eq:bdg:intraband-eigenstates}</script><p>正交性也可直接检查：$\langle\psi_i^+|\psi_i^-\rangle=-u_i^<em>v_i^</em>+v_i^<em>u_i^</em>=0$。相干因子刻画电子与空穴的混合：当 $\varepsilon_i$ 远大于配对幅度时，正能态以电子成分为主；当 $\varepsilon_i$ 为较大的负值时，则以空穴成分为主。在 $\varepsilon_i=0$ 且配对非零时，两种成分的概率各为二分之一。</p>
+<p>先定义 $\kappa_i\equiv u_i^*v_i$。由上面的归一化结果，</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\kappa_i
+&=\frac{\Delta_i^*}{|\Delta_i|}
+\frac12\sqrt{1-\frac{\varepsilon_i^2}{E_i^2}}=\frac{\Delta_i^*}{|\Delta_i|}\frac{|\Delta_i|}{2E_i}
+=\frac{\Delta_i^*}{2E_i}.
+\end{aligned}</script><p>因此</p>
+<script type="math/tex; mode=display">
+\kappa_i^*=u_iv_i^*=\frac{\Delta_i}{2E_i},
+\qquad
+|\kappa_i|^2=|u_iv_i|^2=\frac{|\Delta_i|^2}{4E_i^2}.
+\label{eq:bdg:coherence-products}</script><p>这些乘积没有零配对相位比值的问题，后面将直接用它们化简响应。</p>
+<p>现在每个 BdG 本征态都有两个标签：正常态能带 $r$ 和正负能量分支 $\lambda=+1,-1$。原来的准粒子编号 $a$ 可以改写为 $a=(r,\lambda)$，能量为 $E_a=\lambda E_r$。这里的 $\lambda$ 标记能量分支，与标记电子、空穴分量的 $\sigma$ 不同。由式 $(\ref{eq:bdg:intraband-eigenstates})$，展开系数为</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th style="text-align:center">能量分支</th>
+<th>电子分量 $\phi^+_{(r,\lambda),i}$</th>
+<th>空穴分量 $\phi^-_{(r,\lambda),i}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">$\lambda=+1$</td>
+<td>$\delta_{ri}u_i$</td>
+<td>$\delta_{ri}v_i$</td>
+</tr>
+<tr>
+<td style="text-align:center">$\lambda=-1$</td>
+<td>$-\delta_{ri}v_i^*$</td>
+<td>$\delta_{ri}u_i^*$</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这张表说明：一个本征态只在自身对应的正常态能带中有电子、空穴分量。考虑动能梯度响应所需的系数：</p>
+<script type="math/tex; mode=display">
+C^{++--}_{ijlm}
+=\sum_{ab}L_{ab}
+\phi^{+*}_{ai}\phi^+_{bj}\phi^{-*}_{bl}\phi^-_{am}.</script><p>将涉及同一个准粒子态的因子放在一起</p>
+<script type="math/tex; mode=display">
+C^{++--}_{ijlm}
+=\sum_{ab}L_{ab}
+\left(\phi^{+*}_{ai}\phi^-_{am}\right)
+\left(\phi^+_{bj}\phi^{-*}_{bl}\right).</script><p>对 $a=(r,\lambda)$，第一个括号在两条分支中分别为</p>
+<script type="math/tex; mode=display">
+\begin{cases}
+\delta_{ri}\delta_{rm}u_i^*v_i,
+&\lambda=+1,\\
+\delta_{ri}\delta_{rm}(-v_i^*)^*u_i^*
+=-\delta_{ri}\delta_{rm}u_i^*v_i,
+&\lambda=-1.
+\end{cases}</script><p>所以可以统一写成</p>
+<script type="math/tex; mode=display">
+\phi^{+*}_{(r,\lambda),i}\phi^-_{(r,\lambda),m}
+=\delta_{ri}\delta_{rm}\lambda\kappa_i.</script><p>对 $b=(p,\eta)$，第二个括号同理：</p>
+<script type="math/tex; mode=display">
+\phi^+_{(p,\eta),j}\phi^{-*}_{(p,\eta),l}
+=\delta_{pj}\delta_{pl}\eta\kappa_j^*.</script><p>将它们代回，并完成 $r,p$ 求和：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+C^{++--}_{ijlm}
+&=\sum_{rp}\sum_{\lambda,\eta=\pm1}
+L(\lambda E_r,\eta E_p)
+\delta_{ri}\delta_{rm}\delta_{pj}\delta_{pl}
+\lambda\eta\kappa_i\kappa_j^*\\
+&=\delta_{im}\delta_{jl}\kappa_i\kappa_j^*
+\sum_{\lambda,\eta=\pm1}\lambda\eta L(\lambda E_i,\eta E_j).
+\end{aligned}</script><p>这里 $L(x,y)$ 表示此前热核在两个能量参数为 $x,y$ 时的值。定义分支求和后的热权重</p>
+<script type="math/tex; mode=display">
+\mathcal S_{ij}(T)\equiv
+\sum_{\lambda,\eta=\pm1}\lambda\eta L(\lambda E_i,\eta E_j),</script><p>则</p>
+<script type="math/tex; mode=display">
+C^{++--}_{ijlm}
+=\delta_{im}\delta_{jl}\kappa_i\kappa_j^*\mathcal S_{ij}(T).
+\label{eq:bdg:intraband-coefficient}</script><p>四个正常态能带指标只剩两个独立指标：$m=i$、$l=j$。相应的速度乘积变为 $V^{ij}_\mu\bar V^{ji}_\nu$。这是配对不连接不同能带所带来的限制，不是对速度矩阵额外作了对角近似。简记 $f_i=f(E_i)$，并使用 $f(-E)=1-f(E)$。当 $E_i\ne E_j$ 时，四个热核为</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+L(E_i,E_j)&=\frac{f_i-f_j}{E_i-E_j},\qquad L(-E_i,-E_j)=\frac{f_i-f_j}{E_i-E_j},\\
+L(E_i,-E_j)&=\frac{f_i+f_j-1}{E_i+E_j},\qquad L(-E_i,E_j)=\frac{f_i+f_j-1}{E_i+E_j}.
+\end{aligned}</script><p>同号能量分支的 $\lambda\eta=+1$，异号分支的 $\lambda\eta=-1$，因此</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\mathcal S_{ij}(T)
+&=L(E_i,E_j)+L(-E_i,-E_j)
+-L(E_i,-E_j)-L(-E_i,E_j)\\
+&=2\left[
+\frac{f_i-f_j}{E_i-E_j}
++\frac{1-f_i-f_j}{E_i+E_j}\right].
+\end{aligned}
+\label{eq:bdg:intraband-thermal-weight}</script><p>若 $E_i=E_j=E$，第一个差商要取 $f’(E)$，从而</p>
+<script type="math/tex; mode=display">
+\mathcal S_{ij}(T)=2f'(E)+\frac{1-2f(E)}{E}.</script><p>这也适用于 $i=j$。因此，同一条能带的求和中不能漏掉 $f’(E_i)$。在零温下，对正的激发能有 $f(E_i)=0$、$f(-E_i)=1$。对于 $E_i&gt;0$，还有 $f’(E_i)=0$。四种分支的贡献可分别列出</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th style="text-align:center">$\lambda$</th>
+<th style="text-align:center">$\eta$</th>
+<th style="text-align:center">热核 $L(\lambda E_i,\eta E_j)$</th>
+<th style="text-align:center">乘以 $\lambda\eta$ 后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">$+1$</td>
+<td style="text-align:center">$+1$</td>
+<td style="text-align:center">$0$</td>
+<td style="text-align:center">$0$</td>
+</tr>
+<tr>
+<td style="text-align:center">$-1$</td>
+<td style="text-align:center">$-1$</td>
+<td style="text-align:center">$0$</td>
+<td style="text-align:center">$0$</td>
+</tr>
+<tr>
+<td style="text-align:center">$+1$</td>
+<td style="text-align:center">$-1$</td>
+<td style="text-align:center">$-1/(E_i+E_j)$</td>
+<td style="text-align:center">$+1/(E_i+E_j)$</td>
+</tr>
+<tr>
+<td style="text-align:center">$-1$</td>
+<td style="text-align:center">$+1$</td>
+<td style="text-align:center">$-1/(E_i+E_j)$</td>
+<td style="text-align:center">$+1/(E_i+E_j)$</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>于是</p>
+<script type="math/tex; mode=display">
+\mathcal S_{ij}(0)=\frac{2}{E_i+E_j},
+\qquad
+C^{++--}_{ijlm}
+=\delta_{im}\delta_{jl}\frac{2\kappa_i\kappa_j^*}{E_i+E_j}.
+\label{eq:bdg:zero-temperature-coefficient}</script><p>能量分母是两个正激发能之和，因为零温只剩下占据的负能态与未占据的正能态之间的响应；同号能量分支的占据数相同，其贡献为零。</p>
+<p>利用已求出的本征态和相干系数，下面分别计算带内速度和带间速度产生的响应。</p>
+<p>从式 $(\ref{eq:bdg:band-kinetic-response})$ 出发，代入式 $(\ref{eq:bdg:intraband-coefficient})$</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+D^{\rm kin}_{\mu\nu}
+&=2\int_{\mathbf k}\sum_{ijlm}
+\delta_{im}\delta_{jl}\kappa_i\kappa_j^*\mathcal S_{ij}(T)
+\left[V^{ij}_\mu\bar V^{lm}_\nu
++V^{ij}_\nu\bar V^{lm}_\mu\right]\\
+&=2\int_{\mathbf k}\sum_{ij}\kappa_i\kappa_j^*\mathcal S_{ij}(T)
+\left[V^{ij}_\mu\bar V^{ji}_\nu
++V^{ij}_\nu\bar V^{ji}_\mu\right].
+\end{aligned}
+\label{eq:bdg:intraband-kinetic-finite-temperature}</script><p>现在将 $i=j$ 与 $i\ne j$ 两部分分开。前者只含带内速度，记为常规贡献；后者含带间速度，记为几何贡献：</p>
+<script type="math/tex; mode=display">
+D^{\rm kin}_{\mu\nu}
+=D^{\rm kin}_{\mu\nu,\rm conv}
++D^{\rm kin}_{\mu\nu,\rm geo}.
+\label{eq:bdg:intraband-kinetic-decomposition}</script><h3 id="常规贡献"><a href="#常规贡献" class="headerlink" title="常规贡献"></a>常规贡献</h3><p>先保留一般温度。取 $j=i$ 后，有 $\kappa_i\kappa_i^*=|\kappa_i|^2$，因此</p>
+<script type="math/tex; mode=display">
+D^{\rm kin}_{\mu\nu,\rm conv}(T)
+=2\int_{\mathbf k}\sum_i|\kappa_i|^2
+\left[\frac{1-2f(E_i)}{E_i}+2f'(E_i)\right]
+\left[V^{ii}_\mu\bar V^{ii}_\nu
++V^{ii}_\nu\bar V^{ii}_\mu\right].</script><p>在电子与空穴的相位选择相互匹配时，$\bar V^{ii}_\mu=V^{ii}_\mu$。对角速度矩阵元是实数，两个乘积相同，括号变为 $2V^{ii}_\mu V^{ii}_\nu$。再使用式 $(\ref{eq:bdg:coherence-products})$：</p>
+<script type="math/tex; mode=display">
+D^{\rm kin}_{\mu\nu,\rm conv}(T)
+=\int_{\mathbf k}\sum_i\frac{|\Delta_i|^2}{E_i^3}
+\left[1-2f(E_i)+2E_i f'(E_i)\right]
+V^{ii}_\mu V^{ii}_\nu.</script><p>零温时，方括号趋于一。也可以直接从零温系数出发，逐步得到</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+D^{\rm kin}_{\mu\nu,\rm conv}(0)
+&=2\int_{\mathbf k}\sum_i\frac{|u_iv_i|^2}{E_i}
+\left[V^{ii}_\mu\bar V^{ii}_\nu
++\bar V^{ii}_\mu V^{ii}_\nu\right]\\
+&=4\int_{\mathbf k}\sum_i\frac{|u_iv_i|^2}{E_i}
+V^{ii}_\mu V^{ii}_\nu\\
+&=\int_{\mathbf k}\sum_i\frac{|\Delta_i|^2}{E_i^3}
+V^{ii}_\mu V^{ii}_\nu.
+\end{aligned}
+\label{eq:bdg:intraband-conventional-weight}</script><p>最后一步中的因子可单独核对：$4|u_iv_i|^2/E_i=4|\Delta_i|^2/(4E_i^3)=|\Delta_i|^2/E_i^3$。常规贡献由群速度决定。若一条能带完全平坦</p>
+<script type="math/tex; mode=display">
+V^{ii}_\mu=\partial_\mu\varepsilon_i=0</script><p>它对应的这一项也为零。对任意实方向向量 $\mathbf n$，零温结果满足</p>
+<script type="math/tex; mode=display">
+\sum_{\mu\nu}n_\mu D^{\rm kin}_{\mu\nu,\rm conv}n_\nu
+=\int_{\mathbf k}\sum_i\frac{|\Delta_i|^2}{E_i^3}
+\left(\sum_\mu n_\mu V^{ii}_\mu\right)^2\ge0.</script><p>因此该张量是正半定的。这里并不要求每个非对角分量都非负；保证非负的是任意方向上的二次型。</p>
+<h3 id="几何贡献"><a href="#几何贡献" class="headerlink" title="几何贡献"></a>几何贡献</h3><p>取 $i\ne j$，并代入零温热权重：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+D^{\rm kin}_{\mu\nu,\rm geo}(0)
+&=2\int_{\mathbf k}\sum_{i\ne j}
+\kappa_i\kappa_j^*\frac{2}{E_i+E_j}
+\left[V^{ij}_\mu\bar V^{ji}_\nu+V^{ij}_\nu\bar V^{ji}_\mu\right]\\
+&=4\int_{\mathbf k}\sum_{i\ne j}
+\frac{u_i^*v_i u_jv_j^*}{E_i+E_j}
+\left[V^{ij}_\mu\bar V^{ji}_\nu+V^{ij}_\nu\bar V^{ji}_\mu\right].
+\end{aligned}</script><p>这里最外面的因子 $4$ 来自两个不同步骤：响应通式本身带一个因子 $2$；正负能量两种排列的求和再给一个因子 $2$。最后使用相干因子乘积：</p>
+<script type="math/tex; mode=display">
+4u_i^*v_i u_jv_j^*
+=4\frac{\Delta_i^*}{2E_i}\frac{\Delta_j}{2E_j}
+=\frac{\Delta_i^*\Delta_j}{E_iE_j}.</script><p>所以</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+D^{\rm kin}_{\mu\nu,\rm geo}(0)
+&=4\int_{\mathbf k}\sum_{i\ne j}
+\frac{u_i^*v_i u_jv_j^*}{E_i+E_j}
+\left[V^{ij}_\mu\bar V^{ji}_\nu+V^{ij}_\nu\bar V^{ji}_\mu\right]\\
+&=\int_{\mathbf k}\sum_{i\ne j}
+\frac{\Delta_i^*\Delta_j}{E_iE_j(E_i+E_j)}
+\left[V^{ij}_\mu\bar V^{ji}_\nu+V^{ij}_\nu\bar V^{ji}_\mu\right].
+\end{aligned}
+\label{eq:bdg:intraband-geometric-weight}</script><p>这里的求和按有序带对进行：$(i,j)$ 与 $(j,i)$ 都包含在 $\sum_{i\ne j}$ 中。因此不能在保持这个求和范围时，又因为“两条带可以交换”而额外乘二。配对幅度可以是复数，看起来单个带对的项也可能是复数。但交换 $i,j$ 后，配对乘积变为其复共轭，两个厄米速度顶角的乘积也相应共轭。因而两种顺序的贡献互为复共轭，完整求和为实数。若改用无序带对 $i&lt;j$，就必须把每对的贡献写成两倍实部，不能只删掉一半求和项。</p>
+<blockquote>
+<ul>
+<li>带间顶角与配对相位的物理含义</li>
+</ul>
+</blockquote>
+<p>考虑速度顶角乘积 $V^{ij}_\mu\bar V^{ji}_\nu$。第一个顶角对应自旋向上电子由 $j$ 带到 $i$ 带；第二个顶角对应空穴由 $i$ 带到 $j$ 带，用自旋向下电子描述时，则同样是由 $j$ 带到 $i$ 带。因此，两次耦合组合起来，具有将一对电子从 $j$ 带转移到 $i$ 带的结构。这一结构还体现在配对因子 $\Delta_i^*\Delta_j$ 中：它联系两条能带上的配对幅度，类似不同凝聚态之间的 Josephson 耦合。若在固定的匹配基底中写成 $\Delta_i=|\Delta_i|e^{i\theta_i}$，则</p>
+<script type="math/tex; mode=display">
+\Delta_i^*\Delta_j
+=|\Delta_i||\Delta_j|e^{i(\theta_j-\theta_i)}.</script><p>在电子、空穴速度相同的时间反演匹配规范中，取同一方向 $\mu=\nu$，速度括号为 $2|V^{ij}_\mu|^2$。将两个有序带对合并，得到</p>
+<script type="math/tex; mode=display">
+D^{\rm kin}_{\mu\mu,\rm geo}(0)
+=4\int_{\mathbf k}\sum_{i<j}
+\frac{|\Delta_i||\Delta_j|\cos(\theta_j-\theta_i)}
+{E_iE_j(E_i+E_j)}|V^{ij}_\mu|^2.</script><p>因此，在这些条件下，同相配对使这部分对角响应为正，反相配对则使其为负。若某条能带的配对幅度为零，它与其他带之间的这一对转移项也为零。带间速度由 Bloch 本征矢的动量变化决定，因而这部分响应带有正常态波函数的几何信息。两次顶角耦合描述的是线性响应中的相干过程，不应直接当作电子在无外场时发生耗散跳跃的速率。</p>
+<p>为了明确这部分响应中的几何信息，下面将带间速度的乘积改写成本征矢导数的形式，并建立它与量子几何张量的联系。</p>
+<p>沿用零温结果，并选择电子与空穴基矢相位相互匹配的规范，使 $\bar V^{ij}_\mu=V^{ij}_\mu$。先考虑配对参数为实数的情形，即 $\Delta_i^*=\Delta_i$。由式 $(\ref{eq:bdg:intraband-geometric-weight})$，有</p>
+<script type="math/tex; mode=display">
+D^{\rm kin}_{\mu\nu,\rm geo}
+=\int_{\mathbf k}\sum_{i\ne j}
+\frac{\Delta_i\Delta_j}{E_iE_j(E_i+E_j)}
+\left[V^{ij}_\mu V^{ji}_\nu+V^{ji}_\mu V^{ij}_\nu\right].
+\label{eq:bdg:real-pairing-geometric-response}</script><p>第二项只是交换两个普通复数因子的乘法顺序，没有交换矩阵。速度矩阵厄米，所以 $V^{ji}_\mu=(V^{ij}_\mu)^*$，括号中的两项互为复共轭：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+V^{ij}_\mu V^{ji}_\nu+V^{ji}_\mu V^{ij}_\nu
+&=V^{ij}_\mu V^{ji}_\nu+\left(V^{ij}_\mu V^{ji}_\nu\right)^*=2\operatorname{Re}\left[V^{ij}_\mu V^{ji}_\nu\right].
+\end{aligned}</script><p>对于 $i\ne j$，带间速度满足</p>
+<script type="math/tex; mode=display">
+V^{ij}_\mu=(\varepsilon_i-\varepsilon_j)
+\langle\partial_\mu i|j\rangle,\qquad V^{ji}_\nu=(\varepsilon_j-\varepsilon_i)
+\langle\partial_\nu j|i\rangle.</script><p>这里两个能量差方向相反，不能直接把乘积写成正的平方。还要对正交关系求导$\langle\partial_\nu j|i\rangle<br>=-\langle j|\partial_\nu i\rangle$，这个负号与反向能量差的负号抵消，得到</p>
+<script type="math/tex; mode=display">
+V^{ji}_\nu=(\varepsilon_i-\varepsilon_j)
+\langle j|\partial_\nu i\rangle.</script><p>因此</p>
+<script type="math/tex; mode=display">
+V^{ij}_\mu V^{ji}_\nu
+=(\varepsilon_i-\varepsilon_j)^2
+\langle\partial_\mu i|j\rangle
+\langle j|\partial_\nu i\rangle,</script><script type="math/tex; mode=display">
+V^{ij}_\mu V^{ji}_\nu+V^{ji}_\mu V^{ij}_\nu
+=2(\varepsilon_i-\varepsilon_j)^2
+\operatorname{Re}\left[
+\langle\partial_\mu i|j\rangle\langle j|\partial_\nu i\rangle
+\right].
+\label{eq:bdg:velocity-geometric-product}</script><p>这就把电流顶角与 Bloch 本征态随动量的变化联系起来：正常态本征态的变化不仅包含自身相位的变化，也包含向其他能带方向的变化，带间速度正是后者在电流响应中的表现。对于只有两条能带的系统，这一乘积可以进一步写成单条能带的量子几何张量。若正常态只有两条能带，固定其中一条为 $i$，另一条为 $j$，则完备关系为</p>
+<script type="math/tex; mode=display">
+|i\rangle\langle i|+|j\rangle\langle j|=I.</script><p>所以</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\langle\partial_\mu i|j\rangle\langle j|\partial_\nu i\rangle
+&=\langle\partial_\mu i|(I-|i\rangle\langle i|)|\partial_\nu i\rangle\\
+&=\langle\partial_\mu i|\partial_\nu i\rangle
+-\langle\partial_\mu i|i\rangle\langle i|\partial_\nu i\rangle.
+\end{aligned}</script><p>定义第 $i$ 条能带的量子几何张量</p>
+<script type="math/tex; mode=display">
+R^i_{\mu\nu}
+\equiv\langle\partial_\mu i|(I-|i\rangle\langle i|)|\partial_\nu i\rangle,
+\qquad g^i_{\mu\nu}\equiv\operatorname{Re}R^i_{\mu\nu}.
+\label{eq:bdg:quantum-geometric-tensor}</script><p>其中 $g^i_{\mu\nu}$ 称为量子度规。投影算符 $I-|i\rangle\langle i|$ 去除了本征态沿自身方向的变化，保留真正改变状态方向的部分。因此，量子度规衡量相邻波矢处本征态的变化，而不把任意相位变化计入这种距离。在两带情形下，式 $(\ref{eq:bdg:velocity-geometric-product})$ 直接成为</p>
+<script type="math/tex; mode=display">
+V^{ij}_\mu V^{ji}_\nu+V^{ji}_\mu V^{ij}_\nu
+=2(\varepsilon_i-\varepsilon_j)^2g^i_{\mu\nu}.</script><p>若正常态有更多能带，则要对所有 $j\ne i$ 的投影求和，才得到同一个单带量子几何张量：</p>
+<script type="math/tex; mode=display">
+R^i_{\mu\nu}=\sum_{j\ne i}
+\langle\partial_\mu i|j\rangle\langle j|\partial_\nu i\rangle.</script><p>但响应中不同 $j$ 对应的能量分母和配对幅度通常不同，不能把这些权重直接从求和中提出。因此，一般多带响应需要保留逐带对的几何矩阵元，而不是总能化为一个权重乘单带量子度规。</p>
+<h2 id="配对梯度响应"><a href="#配对梯度响应" class="headerlink" title="配对梯度响应"></a>配对梯度响应</h2><p>继续使用仅有带内配对的本征态，并定义电子、空穴权重之差</p>
+<script type="math/tex; mode=display">
+z_i\equiv|u_i|^2-|v_i|^2=\frac{\varepsilon_i}{E_i}.</script><p>配对梯度响应包含 $C^{+-++}_{ijlm}$ 和 $C^{+—-}_{ijlm}$。无论取哪个系数，准粒子态 $a$ 都同时出现在能带指标 $i,m$ 上，态 $b$ 同时出现在指标 $j,l$ 上。每个准粒子态只属于一个正常态能带，因此仍有 $m=i$、$l=j$。先看电子速度对应的系数：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+C^{+-++}_{ijlm}
+&=\sum_{ab}L_{ab}
+\phi^{+*}_{ai}\phi^-_{bj}\phi^{+*}_{bl}\phi^+_{am}\\
+&=\delta_{im}\delta_{jl}
+\sum_{\lambda,\eta=\pm1}L(\lambda E_i,\eta E_j)
+\left|\phi^+_{(i,\lambda),i}\right|^2\eta\kappa_j.
+\end{aligned}</script><p>其中用了 $\phi^-_{(j,\eta),j}\phi^{+*}_{(j,\eta),j}=\eta\kappa_j$，且</p>
+<script type="math/tex; mode=display">
+\left|\phi^+_{(i,+),i}\right|^2=|u_i|^2,
+\qquad
+\left|\phi^+_{(i,-),i}\right|^2=|v_i|^2.</script><p>零温时只有两种异号能量分支贡献。将它们分别代入：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+C^{+-++}_{ijji}
+&=\left(-\frac1{E_i+E_j}\right)|u_i|^2(-\kappa_j)
++\left(-\frac1{E_i+E_j}\right)|v_i|^2\kappa_j\\
+&=\frac{(|u_i|^2-|v_i|^2)\kappa_j}{E_i+E_j}
+=\frac{z_i\kappa_j}{E_i+E_j}.
+\end{aligned}</script><p>空穴速度对应的系数为</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+C^{+---}_{ijlm}
+&=\sum_{ab}L_{ab}
+\phi^{+*}_{ai}\phi^-_{bj}\phi^{-*}_{bl}\phi^-_{am}\\
+&=\delta_{im}\delta_{jl}
+\sum_{\lambda,\eta=\pm1}L(\lambda E_i,\eta E_j)
+\lambda\kappa_i\left|\phi^-_{(j,\eta),j}\right|^2.
+\end{aligned}</script><p>注意空穴概率在两条分支中的顺序与电子概率相反：$\left|\phi^-_{(j,+),j}\right|^2=|v_j|^2$，而 $\left|\phi^-_{(j,-),j}\right|^2=|u_j|^2$。所以</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+C^{+---}_{ijji}
+&=\left(-\frac1{E_i+E_j}\right)\kappa_i|u_j|^2
++\left(-\frac1{E_i+E_j}\right)(-\kappa_i)|v_j|^2\\
+&=-\frac{z_j\kappa_i}{E_i+E_j}.
+\end{aligned}</script><p>两种系数汇总为</p>
+<script type="math/tex; mode=display">
+C^{+-++}_{ijlm}
+=\delta_{im}\delta_{jl}\frac{z_i\kappa_j}{E_i+E_j},
+\qquad
+C^{+---}_{ijlm}
+=-\delta_{im}\delta_{jl}\frac{z_j\kappa_i}{E_i+E_j}.
+\label{eq:bdg:pair-gradient-coherence-coefficients}</script><p>将两种子空间贡献代回响应，先将配对梯度响应中的 $\sigma=+$ 与 $\sigma=-$ 两项明确写出：</p>
+<script type="math/tex; mode=display">
+D^\Delta_{\mu\nu}
+=-2\operatorname{Re}\int_{\mathbf k}\sum_{ijlm}q^{ij}_\mu
+\left[C^{+-++}_{ijlm}V^{lm}_\nu
+-C^{+---}_{ijlm}\bar V^{lm}_\nu\right].</script><p>空穴项前原本带负号，而 $C^{+—-}$ 本身也带负号，两者抵消。完成 $l,m$ 求和后，得到</p>
+<script type="math/tex; mode=display">
+D^\Delta_{\mu\nu}
+=-2\operatorname{Re}\int_{\mathbf k}\sum_{ij}
+\frac{q^{ij}_\mu}{E_i+E_j}
+\left[z_i\kappa_j V^{ji}_\nu
++z_j\kappa_i\bar V^{ji}_\nu\right].
+\label{eq:bdg:intraband-pair-gradient-master}</script><p>接下来按 $i=j$ 和 $i\ne j$ 分开：</p>
+<script type="math/tex; mode=display">
+D^\Delta_{\mu\nu}=D^\Delta_{\mu\nu,\rm conv}
++D^\Delta_{\mu\nu,\rm geo}.
+\label{eq:bdg:pair-gradient-decomposition}</script><h3 id="常规贡献-1"><a href="#常规贡献-1" class="headerlink" title="常规贡献"></a>常规贡献</h3><p>令 $j=i$，能量分母变为 $2E_i$，上式成为</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+D^\Delta_{\mu\nu,\rm conv}
+&=-2\operatorname{Re}\int_{\mathbf k}\sum_i
+\frac{q^{ii}_\mu}{2E_i}z_i\kappa_i
+\left[V^{ii}_\nu+\bar V^{ii}_\nu\right]=-\operatorname{Re}\int_{\mathbf k}\sum_i
+\frac{z_i\kappa_i}{E_i}
+\left[V^{ii}_\nu+\bar V^{ii}_\nu\right]q^{ii}_\mu.
+\end{aligned}</script><p>由于 $\Delta^b$ 对角，配对梯度矩阵元中的两项求和分别只保留 $p=i$：</p>
+<script type="math/tex; mode=display">
+q^{ii}_\mu=\partial_\mu\Delta_i
++\Delta_i\langle i|\partial_\mu i\rangle
++\Delta_i\langle\partial_\mu\bar i|\bar i\rangle.</script><p>对电子基矢的归一化关系求导，得到 $\langle i|\partial_\mu i\rangle=-\langle\partial_\mu i|i\rangle$。因此</p>
+<script type="math/tex; mode=display">
+-q^{ii}_\mu
+=\Delta_i\langle\partial_\mu i|i\rangle
+-\Delta_i\langle\partial_\mu\bar i|\bar i\rangle
+-\partial_\mu\Delta_i.</script><p>代入 $z_i=|u_i|^2-|v_i|^2$ 和 $\kappa_i=u_i^*v_i$：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+D^\Delta_{\mu\nu,\rm conv}
+=\operatorname{Re}\int_{\mathbf k}\sum_i
+\frac{|u_i|^2-|v_i|^2}{E_i}u_i^*v_i
+\left[V^{ii}_\nu+\bar V^{ii}_\nu\right]
+\Big[&\Delta_i\langle\partial_\mu i|i\rangle-\Delta_i\langle\partial_\mu\bar i|\bar i\rangle
+-\partial_\mu\Delta_i\Big].
+\end{aligned}
+\label{eq:bdg:pair-gradient-conventional-coherence}</script><p>对任意归一化基矢，有</p>
+<script type="math/tex; mode=display">
+\langle\partial_\mu i|i\rangle
++\langle i|\partial_\mu i\rangle=0,
+\qquad
+\langle i|\partial_\mu i\rangle
+=\langle\partial_\mu i|i\rangle^*.</script><p>因此 $\langle\partial_\mu i|i\rangle$ 是纯虚数，空穴基矢同理。另一方面，$z_i/E_i$ 和对角速度为实数，而且</p>
+<script type="math/tex; mode=display">
+\kappa_i\Delta_i=\frac{\Delta_i^*\Delta_i}{2E_i}
+=\frac{|\Delta_i|^2}{2E_i}</script><p>也是实数。所以前两项的全部乘积为纯虚数，取实部后都消失。这里不必先令基矢导数为零，也不必假定配对是实数。只留下配对系数本身的导数，再用 $\bar V^{ii}_\nu=V^{ii}_\nu$，得到</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+D^\Delta_{\mu\nu,\rm conv}
+&=-\operatorname{Re}\int_{\mathbf k}\sum_i
+\frac{\varepsilon_i}{E_i^2}\frac{\Delta_i^*}{2E_i}
+\left(2V^{ii}_\nu\right)\partial_\mu\Delta_i=-\operatorname{Re}\int_{\mathbf k}\sum_i
+\frac{\varepsilon_i\Delta_i^*(\partial_\mu\Delta_i)}{E_i^3}V^{ii}_\nu.
+\end{aligned}
+\label{eq:bdg:pair-gradient-conventional-final}</script><p>这项同时包含配对随波矢的变化和带内群速度。若能带配对幅度不随波矢变化，它的实部为零。更明确地，</p>
+<script type="math/tex; mode=display">
+\operatorname{Re}\left[\Delta_i^*\partial_\mu\Delta_i\right]
+=\frac12\partial_\mu|\Delta_i|^2.</script><p>所以在这里，相位随波矢的变化不会单独出现在最终的实部中；真正进入这一项的是配对幅度平方的梯度。</p>
+<h3 id="几何贡献-1"><a href="#几何贡献-1" class="headerlink" title="几何贡献"></a>几何贡献</h3><p>对于 $i\ne j$，$\partial_\mu\Delta^b_{ij}=0$，但基矢导数仍可以非零。仅有带内配对时，通式中的两项求和分别保留 $p=j$ 和 $p=i$，故</p>
+<script type="math/tex; mode=display">
+q^{ij}_\mu
+=\Delta_j\langle i|\partial_\mu j\rangle
++\Delta_i\langle\partial_\mu\bar i|\bar j\rangle.</script><p>为使符号清楚，暂记</p>
+<script type="math/tex; mode=display">
+A^{ij}_\mu\equiv\langle\partial_\mu i|j\rangle,
+\qquad
+B^{ij}_\mu\equiv\langle\partial_\mu\bar i|\bar j\rangle,
+\qquad
+F^{ij}_\mu\equiv\Delta_j A^{ij}_\mu-\Delta_i B^{ij}_\mu.</script><p>这里 $A_\mu,B_\mu$ 是本节的基矢导数矩阵元，不是电磁矢势。由正交关系可知 $q^{ij}_\mu=-F^{ij}_\mu$。将它代入式 $(\ref{eq:bdg:intraband-pair-gradient-master})$ 的非对角部分：</p>
+<script type="math/tex; mode=display">
+D^\Delta_{\mu\nu,\rm geo}
+=2\operatorname{Re}\int_{\mathbf k}\sum_{i\ne j}
+\frac{F^{ij}_\mu}{E_i+E_j}
+\left[z_i\kappa_j V^{ji}_\nu
++z_j\kappa_i\bar V^{ji}_\nu\right].</script><p>第一项已经带有 $z_i\kappa_j$。为把第二项也写成同样的指标排列，对第二项中的 $i,j$ 同时交换名称：</p>
+<script type="math/tex; mode=display">
+\sum_{i\ne j}\frac{F^{ij}_\mu z_j\kappa_i\bar V^{ji}_\nu}{E_i+E_j}
+=\sum_{i\ne j}\frac{F^{ji}_\mu z_i\kappa_j\bar V^{ij}_\nu}{E_i+E_j}.</script><p>接下来需要处理 $F^{ji}_\mu$。基矢导数满足</p>
+<script type="math/tex; mode=display">
+A^{ji}_\mu=-(A^{ij}_\mu)^*,
+\qquad B^{ji}_\mu=-(B^{ij}_\mu)^*.</script><p>以电子项为例，先对 $\langle j|i\rangle=0$ 求导，再取共轭位置，就有 $\langle\partial_\mu j|i\rangle=-\langle j|\partial_\mu i\rangle=-(\langle\partial_\mu i|j\rangle)^*$。因此</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+F^{ji}_\mu
+&=\Delta_i A^{ji}_\mu-\Delta_j B^{ji}_\mu=-\Delta_i(A^{ij}_\mu)^*+\Delta_j(B^{ij}_\mu)^*=\left[\Delta_j^*B^{ij}_\mu-\Delta_i^*A^{ij}_\mu\right]^*.
+\end{aligned}</script><p>利用空穴速度的厄米性 $\bar V^{ij}_\nu=(\bar V^{ji}_\nu)^<em>$，并在实部中使用 $\operatorname{Re}X=\operatorname{Re}X^</em>$，便有</p>
+<script type="math/tex; mode=display">
+\operatorname{Re}\left[
+F^{ji}_\mu z_i\kappa_j\bar V^{ij}_\nu\right]
+=z_i\operatorname{Re}\left[
+\kappa_j^*\left(\Delta_j^*B^{ij}_\mu-\Delta_i^*A^{ij}_\mu\right)
+\bar V^{ji}_\nu\right].</script><p>这里取的是整个乘积的复共轭，所以 $\kappa_j$ 也必须变成 $\kappa_j^*$。将它与第一项合并：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+D^\Delta_{\mu\nu,\rm geo}
+=\operatorname{Re}\int_{\mathbf k}\sum_{i\ne j}
+\frac{2z_i}{E_i+E_j}\Big[&
+\kappa_j(\Delta_j A^{ij}_\mu-\Delta_i B^{ij}_\mu)V^{ji}_\nu+\kappa_j^*(\Delta_j^*B^{ij}_\mu-\Delta_i^*A^{ij}_\mu)\bar V^{ji}_\nu\Big].
+\end{aligned}
+\label{eq:bdg:pair-gradient-geometric-coherence}</script><p>代回本节辅助记号，就是</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+D^\Delta_{\mu\nu,\rm geo}
+=\operatorname{Re}\int_{\mathbf k}\sum_{i\ne j}
+\frac{2(|u_i|^2-|v_i|^2)}{E_i+E_j}
+\Big[&u_j^*v_j
+\left(\Delta_j\langle\partial_\mu i|j\rangle
+-\Delta_i\langle\partial_\mu\bar i|\bar j\rangle\right)V^{ji}_\nu\\
++&u_jv_j^*
+\left(\Delta_j^*\langle\partial_\mu\bar i|\bar j\rangle
+-\Delta_i^*\langle\partial_\mu i|j\rangle\right)\bar V^{ji}_\nu\Big].
+\end{aligned}</script><p>用带间速度替换基矢导数，在 $\varepsilon_i\ne\varepsilon_j$ 的位置，带间速度关系可反解为</p>
+<script type="math/tex; mode=display">
+A^{ij}_\mu=\frac{V^{ij}_\mu}{\varepsilon_i-\varepsilon_j},
+\qquad
+B^{ij}_\mu=\frac{\bar V^{ij}_\mu}{\varepsilon_i-\varepsilon_j}.</script><p>空穴分母使用了 $\bar\varepsilon_i=\varepsilon_i$。若能带简并，则应保留基矢导数或投影算符的表达式，不能直接除以零能量差。同时用 $z_i=\varepsilon_i/E_i$、$\kappa_j=\Delta_j^*/(2E_j)$。上式第一行的两个因子相乘后分别为</p>
+<script type="math/tex; mode=display">
+2z_i\kappa_j\Delta_j A^{ij}_\mu
+=\frac{\varepsilon_i|\Delta_j|^2}{E_iE_j(\varepsilon_i-\varepsilon_j)}V^{ij}_\mu,\qquad -2z_i\kappa_j\Delta_i B^{ij}_\mu
+=-\frac{\varepsilon_i\Delta_i\Delta_j^*}{E_iE_j(\varepsilon_i-\varepsilon_j)}\bar V^{ij}_\mu.</script><p>第二行的两项同理：</p>
+<script type="math/tex; mode=display">
+2z_i\kappa_j^*\Delta_j^*B^{ij}_\mu
+=\frac{\varepsilon_i|\Delta_j|^2}{E_iE_j(\varepsilon_i-\varepsilon_j)}\bar V^{ij}_\mu,\qquad -2z_i\kappa_j^*\Delta_i^*A^{ij}_\mu
+=-\frac{\varepsilon_i\Delta_i^*\Delta_j}{E_iE_j(\varepsilon_i-\varepsilon_j)}V^{ij}_\mu.</script><p>别忘了第一组还要乘 $V^{ji}_\nu$，第二组还要乘 $\bar V^{ji}_\nu$，且两组共有分母 $E_i+E_j$。提出公共系数，得到</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+D^\Delta_{\mu\nu,\rm geo}
+=\operatorname{Re}\int_{\mathbf k}\sum_{i\ne j}
+\frac{\varepsilon_i}{E_iE_j(E_i+E_j)(\varepsilon_i-\varepsilon_j)}
+\Big[&|\Delta_j|^2\left(V^{ij}_\mu V^{ji}_\nu
++\bar V^{ij}_\mu\bar V^{ji}_\nu\right)-\Delta_i\Delta_j^*\bar V^{ij}_\mu V^{ji}_\nu
+-\Delta_i^*\Delta_j V^{ij}_\mu\bar V^{ji}_\nu\Big].
+\end{aligned}
+\label{eq:bdg:pair-gradient-geometric-final}</script><p>这个结果中既有 $|\Delta_j|^2$，也有 $\Delta_i\Delta_j^*$ 及其共轭排列。前者只涉及一条能带上的配对幅度，后者同时联系两条能带上的配对。它们都来自轨道配对矩阵的动量梯度在移动能带基底中的投影，不能仅因为能带配对矩阵是对角的就将这些项略去。</p>
+<h2 id="单带配对与孤立平带极限"><a href="#单带配对与孤立平带极限" class="headerlink" title="单带配对与孤立平带极限"></a>单带配对与孤立平带极限</h2><p>配对梯度的几何响应包含两种不同的速度乘积。一类乘以 $\Delta_i\Delta_j^*$ 或其共轭，需要两条能带都存在配对；另一类乘以 $|\Delta_j|^2$：</p>
+<script type="math/tex; mode=display">
+|\Delta_j|^2V^{ij}_\mu V^{ji}_\nu,
+\qquad
+|\Delta_j|^2\bar V^{ij}_\mu\bar V^{ji}_\nu.</script><p>后一类中的两个顶角都属于电子子空间，或都属于空穴子空间。按算符从右到左作用的顺序，$V^{ji}$ 将电子从 $i$ 带转到 $j$ 带，$V^{ij}$ 再将它转回。因此这里描述的是单电子在能带间往返的虚过程，而不是将整个库珀对转移到另一条配对能带。中间态参与响应，并不要求远处能带上产生真实的耗散输运。</p>
+<p>先设只有第 1 条能带配对，即 $\Delta_1\ne0$、$\Delta_i=0$（$i\ne1$）。在式 $(\ref{eq:bdg:pair-gradient-geometric-final})$ 中，交叉配对项消失，$|\Delta_j|^2$ 只保留 $j=1$。未配对能带的 BdG 正激发能为 $E_i=|\varepsilon_i|$，故</p>
+<script type="math/tex; mode=display">
+D^\Delta_{\mu\nu,\rm geo}
+=\operatorname{Re}\int_{\mathbf k}\sum_{i\ne1}
+\frac{|\Delta_1|^2}{E_1(E_1+|\varepsilon_i|)}
+\frac{\varepsilon_i}{|\varepsilon_i|(\varepsilon_i-\varepsilon_1)}
+\left[V^{i1}_\mu V^{1i}_\nu+
+\bar V^{i1}_\mu\bar V^{1i}_\nu\right].
+\label{eq:bdg:single-paired-band-geometric-response}</script><p>这里 $i$ 仍对所有未配对能带求和，但不再把 $(1,i)$ 另加一次：原来的 $|\Delta_j|^2$ 已经固定了配对带的位置。不能再用有序带对的理由把结果乘二。</p>
+<p>平带位于费米能级时的逐项近似，令第 1 条能带完全平坦，并恰好位于化学势处，即 $\varepsilon_1(\mathbf k)=0$。于是 $E_1=|\Delta_1|$。暂时仍保留配对幅度可能随波矢变化的情况；下面的代数在每个波矢处成立。先化简式 $(\ref{eq:bdg:single-paired-band-geometric-response})$ 中的标量因子：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\frac{|\Delta_1|^2}{E_1(E_1+|\varepsilon_i|)}
+\frac{\varepsilon_i}{|\varepsilon_i|(\varepsilon_i-\varepsilon_1)}
+&=\frac{|\Delta_1|}{|\Delta_1|+|\varepsilon_i|}
+\frac1{|\varepsilon_i|}.
+\end{aligned}</script><p>无论远处能带位于化学势上方还是下方，$\varepsilon_i$ 都在这一步约去，留下正的系数。在电子、空穴顶角相互匹配的规范中，两类速度乘积相同，因此</p>
+<script type="math/tex; mode=display">
+D^\Delta_{\mu\nu,\rm geo}
+=2\int_{\mathbf k}\sum_{i\ne1}
+\frac{|\Delta_1|}{|\varepsilon_i|(|\varepsilon_i|+|\Delta_1|)}
+\operatorname{Re}[V^{i1}_\mu V^{1i}_\nu].
+\label{eq:bdg:flat-band-exact-velocity-response}</script><p>到这里没有作远隔能带近似。令远处能带与平带的最小间隔为 $\Lambda=\min_{\mathbf k,i\ne1}|\varepsilon_i(\mathbf k)|$，并要求配对幅度处处满足 $|\Delta_1|/\Lambda\ll1$。分母可展开为</p>
+<script type="math/tex; mode=display">
+\frac1{|\varepsilon_i|(|\varepsilon_i|+|\Delta_1|)}
+=\frac1{|\varepsilon_i|^2}
+\frac1{1+|\Delta_1|/|\varepsilon_i|}
+=\frac1{|\varepsilon_i|^2}
+\left[1-\frac{|\Delta_1|}{|\varepsilon_i|}
++O\!\left(\frac{|\Delta_1|^2}{|\varepsilon_i|^2}\right)\right].</script><p>保留首项，得到</p>
+<script type="math/tex; mode=display">
+D^\Delta_{\mu\nu,\rm geo}
+\simeq2\int_{\mathbf k}\sum_{i\ne1}
+|\Delta_1|\frac{\operatorname{Re}[V^{i1}_\mu V^{1i}_\nu]}{|\varepsilon_i|^2}.
+\label{eq:bdg:isolated-flat-band-velocity-response}</script><p>这里的小参数是配对幅度与带间间隔之比，不是“配对幅度与平带带宽之比”：严格平带的带宽本来就是零。利用带间速度与基矢导数的关系，结合 $\varepsilon_1=0$，有</p>
+<script type="math/tex; mode=display">
+\frac{\operatorname{Re}[V^{i1}_\mu V^{1i}_\nu]}{|\varepsilon_i|^2}
+=\operatorname{Re}\left[
+\langle\partial_\mu1|i\rangle\langle i|\partial_\nu1\rangle\right].</script><p>这也可先对第 $i$ 条能带的导数表达式使用正交关系，再取实部得到；两个投影顺序互为复共轭，实部相同。对所有 $i\ne1$ 求和后，完备关系给出第 1 条能带的量子度规。因此</p>
+<script type="math/tex; mode=display">
+D^\Delta_{\mu\nu,\rm geo}\simeq
+2\int_{\mathbf k}|\Delta_1(\mathbf k)|g^1_{\mu\nu}(\mathbf k).
+\label{eq:bdg:isolated-flat-band-metric-response}</script><p>如果配对幅度也为常数，就能将它从积分中提出。所有远处能带具有相同色散是一个足够简单的情形，但并不是这一步使用完备关系的必要条件：只要各条远处能带都满足上面的能量间隔条件，它们的首阶权重就能同时化成补空间投影。还能把未近似结果写成带对几何矩阵元的加权和：</p>
+<script type="math/tex; mode=display">
+D^\Delta_{\mu\nu,\rm geo}
+=2\int_{\mathbf k}|\Delta_1|\sum_{i\ne1}
+\frac{|\varepsilon_i|}{|\varepsilon_i|+|\Delta_1|}
+\operatorname{Re}\left[
+\langle\partial_\mu1|i\rangle\langle i|\partial_\nu1\rangle\right].</script><p>每个权重都处于零与一之间。沿任意实方向收缩时，几何矩阵元成为模平方，因此该响应正半定；远隔近似则是把这些权重都取为一。这个表达式也明确给出了有限带间间隔对首阶结果的修正。</p>
+<p>零温时，第 1 条能带的每自旋占据数为 $n_1=|v_1|^2$，取值范围为零到一。由相干因子可得</p>
+<script type="math/tex; mode=display">
+n_1=\frac12\left(1-\frac{\varepsilon_1}{E_1}\right),
+\qquad
+\sqrt{n_1(1-n_1)}=\frac{|\Delta_1|}{2E_1}.</script><p>若严格取 $\varepsilon_1=0$ 且配对非零，则 $n_1=1/2$，并不是任意填充。要讨论不同填充，可以令平带相对于化学势有常数偏移 $\varepsilon_1=\xi_0$。这仍是平带，但 $E_1=\sqrt{\xi_0^2+|\Delta_1|^2}$ 不再等于 $|\Delta_1|$。从式 $(\ref{eq:bdg:single-paired-band-geometric-response})$ 重新出发，要求 $E_1\ll|\varepsilon_i|$ 且 $|\xi_0|\ll|\varepsilon_i|$，则</p>
+<script type="math/tex; mode=display">
+\frac1{E_1+|\varepsilon_i|}\simeq\frac1{|\varepsilon_i|},
+\qquad
+\frac{\varepsilon_i}{|\varepsilon_i|(\varepsilon_i-\xi_0)}
+\simeq\frac1{|\varepsilon_i|}.</script><p>相应地，速度乘积除以 $|\varepsilon_i|^2$ 也可在同一精度下替换为第 1 条能带的几何矩阵元。于是</p>
+<script type="math/tex; mode=display">
+D^\Delta_{\mu\nu,\rm geo}
+\simeq2\int_{\mathbf k}\frac{|\Delta_1|^2}{E_1}g^1_{\mu\nu}
+=4\int_{\mathbf k}|\Delta_1|\sqrt{n_1(1-n_1)}\,g^1_{\mu\nu}.
+\label{eq:bdg:flat-band-filling-response}</script><p>若占据数和配对幅度均不随波矢变化，它们可以一起提出积分。半填充时，$\sqrt{n_1(1-n_1)}=1/2$，这个结果便回到式 $(\ref{eq:bdg:isolated-flat-band-metric-response})$。这里的首阶近似要求 $E_1$ 小于远处能带的间隔。接近空带或满带时，不能只检查 $|\Delta_1|$ 很小就认为近似成立，还必须检查由化学势偏移决定的 $E_1$。</p>
+<blockquote>
+<p>平带上的群速度为零，所以配对带本身的常规动能贡献为零；未配对远处能带也不提供这一项，常规配对梯度项则含有配对带的群速度而消失。两个不同配对幅度的乘积同样为零。因而仍然保留的响应来自电子通过远处能带作虚往返运动。Bloch 能量平坦不意味着本征矢不随波矢变化：只要量子度规不为零，这种虚过程仍能给相位扭转带来能量代价。远处能带的能量分母并未凭空消失；它被改写进速度与本征态导数的关系中。若人为保持速度矩阵元不变而增大能带间隔，响应仍会减小；只有保持本征矢几何结构不变地改变带间能量时，速度矩阵元也随能量差一起变化，才可能抵消显式分母。</p>
+</blockquote>
+<h2 id="多带配对"><a href="#多带配对" class="headerlink" title="多带配对"></a>多带配对</h2><p>现在回到多条能带均可配对的情形，令各 $\Delta_i$ 为实数，并使用相互匹配的电子、空穴基矢。式 $(\ref{eq:bdg:pair-gradient-geometric-final})$ 中的速度括号成为</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+&|\Delta_j|^2(V^{ij}_\mu V^{ji}_\nu+\bar V^{ij}_\mu\bar V^{ji}_\nu)
+-\Delta_i\Delta_j^*\bar V^{ij}_\mu V^{ji}_\nu
+-\Delta_i^*\Delta_jV^{ij}_\mu\bar V^{ji}_\nu\\
+&\qquad=2\Delta_j(\Delta_j-\Delta_i)V^{ij}_\mu V^{ji}_\nu.
+\end{aligned}</script><p>取实部，并用 $2\operatorname{Re}[V^{ij}_\mu V^{ji}_\nu]=V^{ij}_\mu V^{ji}_\nu+V^{ji}_\mu V^{ij}_\nu$，得到</p>
+<script type="math/tex; mode=display">
+D^\Delta_{\mu\nu,\rm geo}
+=\int_{\mathbf k}\sum_{i\ne j}
+\frac{\varepsilon_i\Delta_j(\Delta_j-\Delta_i)}
+{E_iE_j(E_i+E_j)(\varepsilon_i-\varepsilon_j)}
+\left[V^{ij}_\mu V^{ji}_\nu+V^{ji}_\mu V^{ij}_\nu\right].
+\label{eq:bdg:real-pair-gradient-geometry}</script><p>相同的配对幅度使这部分逐项消失；配对幅度不同时，其符号还取决于色散与配对配置。为合并动能与配对梯度的几何响应，暂记 $K_{ij}=E_iE_j(E_i+E_j)$ 和 $P^{ij}_{\mu\nu}=\operatorname{Re}[V^{ij}_\mu V^{ji}_\nu]$。有 $K_{ji}=K_{ij}$、$P^{ji}_{\mu\nu}=P^{ij}_{\mu\nu}$。动能项的有序带对求和为 $\sum_{i\ne j}2\Delta_i\Delta_jP^{ij}_{\mu\nu}/K_{ij}$；合并 $(i,j)$ 与 $(j,i)$ 后，每个无序带对给出 $4\Delta_i\Delta_jP^{ij}_{\mu\nu}/K_{ij}$。配对梯度项中，两种带对顺序的标量系数分别为</p>
+<script type="math/tex; mode=display">
+\frac{2\varepsilon_i\Delta_j(\Delta_j-\Delta_i)}{\varepsilon_i-\varepsilon_j},
+\qquad
+\frac{2\varepsilon_j\Delta_i(\Delta_i-\Delta_j)}{\varepsilon_j-\varepsilon_i}
+=\frac{2\varepsilon_j\Delta_i(\Delta_j-\Delta_i)}{\varepsilon_i-\varepsilon_j}.</script><p>所以两者相加后，得到总几何响应</p>
+<script type="math/tex; mode=display">
+D_{\mu\nu,\rm geo}
+=\int_{\mathbf k}\sum_{i<j}
+\frac{\operatorname{Re}[V^{ij}_\mu V^{ji}_\nu]}{E_iE_j(E_i+E_j)}
+\left[4\Delta_i\Delta_j+
+\frac{2(\varepsilon_i\Delta_j+\varepsilon_j\Delta_i)(\Delta_j-\Delta_i)}
+{\varepsilon_i-\varepsilon_j}\right].
+\label{eq:bdg:total-real-intraband-geometric-response}</script><p>保留实部使这一式也适用于一般复带间速度；若速度矩阵元均为实数，实部符号可以省略。两带模型中，这个结果给出两个有用的检验。当 $\Delta_1=\Delta_2$ 时，配对梯度几何项为零，但动能几何项仍在。当 $\Delta_1=\Delta$、$\Delta_2=-\Delta$ 时，括号内第一项为 $-4\Delta^2$，第二项则为</p>
+<script type="math/tex; mode=display">
+\frac{2[-\varepsilon_1\Delta+\varepsilon_2\Delta](-2\Delta)}
+{\varepsilon_1-\varepsilon_2}=4\Delta^2.</script><p>两项相抵，总几何响应为零。这里消失的是两部分之和，不能据此分别把它们设为零。</p>
+<h2 id="附录-A-巨正则势的另一种推导"><a href="#附录-A-巨正则势的另一种推导" class="headerlink" title="附录 A 巨正则势的另一种推导"></a>附录 A 巨正则势的另一种推导</h2><p>对二次费米理论，将各独立费米模对角化后，一个能量为 $E$ 的模可以为空或被占据，其配分函数因子为 $\mathcal Z_E=1+e^{-\beta E}$。因此整个巨正则势可以由全部 BdG 本征值写出。在一致的等时求和处方下，其外场相关部分也可用频率行列式表示为</p>
+<script type="math/tex; mode=display">
+\Omega(\mathbf a)=C(\mathbf a)
+-\frac1\beta\sum_n\sum_{\mathbf k}
+\ln\det[i\omega_nI-H(\mathbf k,\mathbf a)].</script><p>行列式乘积需要正则化，外场无关常数不影响导数；按前面的周期晶格条件处理重排常数。使用矩阵恒等式 $d\ln\det X=\operatorname{Tr}[X^{-1}dX]$，得到</p>
+<script type="math/tex; mode=display">
+\frac{\partial\Omega}{\partial a_\mu}
+=\frac1\beta\sum_n\sum_{\mathbf k}
+\operatorname{Tr}\left[G\frac{\partial H}{\partial a_\mu}\right].</script><p>由逆矩阵求导公式：</p>
+<script type="math/tex; mode=display">
+\frac{\partial G}{\partial a_\nu}
+=G\frac{\partial H}{\partial a_\nu}G.</script><p>再求一次导数：</p>
+<script type="math/tex; mode=display">
+\frac{\partial^2\Omega}{\partial a_\nu\partial a_\mu}
+=\frac1\beta\sum_n\sum_{\mathbf k}
+\operatorname{Tr}\left[
+G\frac{\partial H}{\partial a_\nu}
+G\frac{\partial H}{\partial a_\mu}
++G\frac{\partial^2H}{\partial a_\nu\partial a_\mu}
+\right].</script><p>零场的一阶导数是负速度顶角，二阶导数是质量顶角。代入并除以晶胞数，两个一阶负号抵消，得到结果：</p>
+<script type="math/tex; mode=display">
+D_{\mu\nu}=\frac1\beta\sum_n\int_{\mathbf k}
+\operatorname{Tr}[M_{\mu\nu}G+GV_\mu GV_\nu].</script><p>这种方法得到的结果与前面的电流关联推导一致：一项来自哈密顿量对外场的二阶导数，另一项来自两个一阶导数。</p>
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.111.134511">Quantum geometric superfluid weight in multiband superconductors: A microscopic interpretation</a></li>
+<li><a target="_blank" rel="noopener" href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.95.024515">Band geometry, Berry curvature, and superfluid weight</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.nature.com/articles/ncomms9944">Superfluidity in topologically nontrivial flat bands</a></li>
+<li><a target="_blank" rel="noopener" href="https://link.springer.com/article/10.1007/BF02193559">Riemannian structure on manifolds of quantum states</a></li>
+</ul>
+<div class="note red flat"><p>鉴于该网站分享的大都是学习笔记，作者水平有限，若发现有问题可以发邮件给我</p>
+<ul>
+<li><strong>yxliphy@gmail.com</strong></li>
+</ul>
+<p>也非常欢迎喜欢分享的小伙伴投稿</p>
+</div></article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="/about">Yu-Xuan</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://example.com/2026/11/29/2026-11-29-MultibandSC/">http://example.com/2026/11/29/2026-11-29-MultibandSC/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="http://example.com" target="_blank">Yu-Xuan's Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Superconductor/">Superconductor</a><a class="post-meta__tags" href="/tags/QuantumGeometry/">QuantumGeometry</a></div><div class="post-share"><div class="social-share" data-image="/assets/images/SC/multibandSC.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>赞助</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/assets/images/WM.png" target="_blank"><img class="post-qr-code-img" src="/assets/images/WM.png"/></a><div class="post-qr-code-desc"></div></li><li class="reward-item"><a href="/assets/images/ZM.png" target="_blank"><img class="post-qr-code-img" src="/assets/images/ZM.png"/></a><div class="post-qr-code-desc"></div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/10/26/2026-10-26-Chrage4e-SC/" title="Charge-$4e$ Superconductivity"><img class="cover" src="/assets/images/SC/C4-SC.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Charge-$4e$ Superconductivity</div></div><div class="info-2"><div class="info-item-1">Charge-$4e$ Superconductivity普通 BCS 超导考虑最简单的自旋单重态超导。电子的正常态哈密顿量为  H_0=\sum_{\mathbf k,\sigma} \xi_...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related no-desc" href="/2025/12/08/2025-12-08-SC-weight/" title="超流权重推导(能带无简并)"><img class="cover" src="/assets/images/SC/sc-weight.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-08</div><div class="info-item-2">超流权重推导(能带无简并)</div></div></div></a><a class="pagination-related no-desc" href="/2026/05/09/2026-05-09-SC-weight/" title="超流权重推导与结果复现（能带简并情形）"><img class="cover" src="/assets/images/SC/sc-weight.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-09</div><div class="info-item-2">超流权重推导与结果复现（能带简并情形）</div></div></div></a><a class="pagination-related no-desc" href="/2026/05/04/2026-05-04-SC-QGT/" title="Spin-triplet superconductivity from quantum-geometry-induced ferromagnetic fluctuation(结果复现)"><img class="cover" src="/assets/images/SC/Xnip1.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-04</div><div class="info-item-2">Spin-triplet superconductivity from quantum-geometry-induced ferromagnetic fluctuation(结果复现)</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="gitalk-container"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/logo.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Yu-Xuan</div><div class="author-info-description">知行合一</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">407</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">28</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">10</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/yxli8023"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/yxli8023" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yxliphy@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content"><div style="text-align:center;"> <img src="/assets/images/qrcode.jpg" alt="公告图" style="max-width:100%; border-radius:10px; margin-bottom:10px;"> <br> 欢迎关注公众号，有趣的内容也会在上面同步。 有密码的文章属于正在建设中或者没有通过验证的内容，若有需要可通过邮件联系。</div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%A4%9A%E5%B8%A6%E8%B6%85%E5%AF%BC%E7%9A%84%E7%94%B5%E7%A3%81%E5%93%8D%E5%BA%94%E4%B8%8E%E8%B6%85%E6%B5%81%E6%9D%83%E9%87%8D"><span class="toc-number">1.</span> <span class="toc-text">多带超导的电磁响应与超流权重</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%B5%E6%B5%81%E9%A1%B6%E8%A7%92%E4%B8%8E%E8%B6%85%E6%B5%81%E5%93%8D%E5%BA%94"><span class="toc-number">1.1.</span> <span class="toc-text">电流顶角与超流响应</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B6%85%E6%B5%81%E5%93%8D%E5%BA%94%E7%9A%84%E8%83%BD%E5%B8%A6%E8%A1%A8%E8%B1%A1"><span class="toc-number">1.2.</span> <span class="toc-text">超流响应的能带表象</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8A%A8%E8%83%BD%E6%A2%AF%E5%BA%A6%E5%93%8D%E5%BA%94%E7%9A%84%E8%83%BD%E5%B8%A6%E8%A1%A8%E7%A4%BA"><span class="toc-number">1.2.1.</span> <span class="toc-text">动能梯度响应的能带表示</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%85%8D%E5%AF%B9%E6%A2%AF%E5%BA%A6%E5%93%8D%E5%BA%94%E7%9A%84%E8%83%BD%E5%B8%A6%E8%A1%A8%E7%A4%BA"><span class="toc-number">1.2.2.</span> <span class="toc-text">配对梯度响应的能带表示</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%85%E6%9C%89%E5%B8%A6%E5%86%85%E9%85%8D%E5%AF%B9%E7%9A%84%E8%B6%85%E6%B5%81%E5%93%8D%E5%BA%94"><span class="toc-number">1.3.</span> <span class="toc-text">仅有带内配对的超流响应</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B8%B8%E8%A7%84%E8%B4%A1%E7%8C%AE"><span class="toc-number">1.3.1.</span> <span class="toc-text">常规贡献</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%87%A0%E4%BD%95%E8%B4%A1%E7%8C%AE"><span class="toc-number">1.3.2.</span> <span class="toc-text">几何贡献</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%85%8D%E5%AF%B9%E6%A2%AF%E5%BA%A6%E5%93%8D%E5%BA%94"><span class="toc-number">1.4.</span> <span class="toc-text">配对梯度响应</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B8%B8%E8%A7%84%E8%B4%A1%E7%8C%AE-1"><span class="toc-number">1.4.1.</span> <span class="toc-text">常规贡献</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%87%A0%E4%BD%95%E8%B4%A1%E7%8C%AE-1"><span class="toc-number">1.4.2.</span> <span class="toc-text">几何贡献</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%95%E5%B8%A6%E9%85%8D%E5%AF%B9%E4%B8%8E%E5%AD%A4%E7%AB%8B%E5%B9%B3%E5%B8%A6%E6%9E%81%E9%99%90"><span class="toc-number">1.5.</span> <span class="toc-text">单带配对与孤立平带极限</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%9A%E5%B8%A6%E9%85%8D%E5%AF%B9"><span class="toc-number">1.6.</span> <span class="toc-text">多带配对</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%99%84%E5%BD%95-A-%E5%B7%A8%E6%AD%A3%E5%88%99%E5%8A%BF%E7%9A%84%E5%8F%A6%E4%B8%80%E7%A7%8D%E6%8E%A8%E5%AF%BC"><span class="toc-number">1.7.</span> <span class="toc-text">附录 A 巨正则势的另一种推导</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE"><span class="toc-number">1.8.</span> <span class="toc-text">参考文献</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/11/29/2026-11-29-MultibandSC/" title="多带超导的电磁响应与超流权重"><img src="/assets/images/SC/multibandSC.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="多带超导的电磁响应与超流权重"/></a><div class="content"><a class="title" href="/2026/11/29/2026-11-29-MultibandSC/" title="多带超导的电磁响应与超流权重">多带超导的电磁响应与超流权重</a><time datetime="2026-11-28T16:00:00.000Z" title="发表于 2026-11-29 00:00:00">2026-11-29</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/26/2026-10-26-Chrage4e-SC/" title="Charge-$4e$ Superconductivity"><img src="/assets/images/SC/C4-SC.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Charge-$4e$ Superconductivity"/></a><div class="content"><a class="title" href="/2026/10/26/2026-10-26-Chrage4e-SC/" title="Charge-$4e$ Superconductivity">Charge-$4e$ Superconductivity</a><time datetime="2026-10-25T16:00:00.000Z" title="发表于 2026-10-26 00:00:00">2026-10-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/23/2026-10-23-Hall-cond/" title="Hall 电导的定义、物理本质与耗散性质"><img src="/assets/images/Transport/Hall-Illustrate.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hall 电导的定义、物理本质与耗散性质"/></a><div class="content"><a class="title" href="/2026/10/23/2026-10-23-Hall-cond/" title="Hall 电导的定义、物理本质与耗散性质">Hall 电导的定义、物理本质与耗散性质</a><time datetime="2026-10-22T16:00:00.000Z" title="发表于 2026-10-23 00:00:00">2026-10-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/22/2026-10-22-Real-Band/" title="从实空间原子轨道到能带表示"><img src="/assets/images/Note/Real-Band.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="从实空间原子轨道到能带表示"/></a><div class="content"><a class="title" href="/2026/10/22/2026-10-22-Real-Band/" title="从实空间原子轨道到能带表示">从实空间原子轨道到能带表示</a><time datetime="2026-10-21T16:00:00.000Z" title="发表于 2026-10-22 00:00:00">2026-10-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/22/2026-10-22-SC-Unitary/" title="从 BdG 方程理解单重态、三重态与幺正、非幺正超导配对"><img src="/assets/images/SC/BdG-Pairing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="从 BdG 方程理解单重态、三重态与幺正、非幺正超导配对"/></a><div class="content"><a class="title" href="/2026/10/22/2026-10-22-SC-Unitary/" title="从 BdG 方程理解单重态、三重态与幺正、非幺正超导配对">从 BdG 方程理解单重态、三重态与幺正、非幺正超导配对</a><time datetime="2026-10-21T16:00:00.000Z" title="发表于 2026-10-22 00:00:00">2026-10-22</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/assets/images/SC/multibandSC.png);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Yu-Xuan</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.4.3</a></span></div><div class="footer_custom_text">Welcome to  Yu-Xuan's Blog</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/medium-zoom/dist/medium-zoom.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const loadMathjax = () => {
+    if (!window.MathJax) {
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'all',
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          enableMenu: true,
+          renderActions: {
+            findScript: [10, doc => {
+              for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+                const display = !!node.type.match(/; *mode=display/)
+                const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+                const text = document.createTextNode('')
+                node.parentNode.replaceChild(text, node)
+                math.start = {node: text, delim: '', n: 0}
+                math.end = {node: text, delim: '', n: 0}
+                doc.math.push(math)
+              }
+            }, '']
+          }
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax/es5/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.startup.document.state(0)
+      MathJax.texReset()
+      MathJax.typesetPromise()
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax ? loadMathjax() : window.addEventListener('load', loadMathjax)
+})()</script><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const commentCount = n => {
+    const isCommentCount = document.querySelector('#post-meta .gitalk-comment-count')
+    if (isCommentCount) {
+      isCommentCount.textContent= n
+    }
+  }
+
+  const initGitalk = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGitalk = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const gitalk = new Gitalk({
+      clientID: 'Ov23li0WvZEaIAZ7RFtH',
+      clientSecret: '03fcb77b7c28dafcdde00756e27f9b5bc76639e8',
+      repo: 'yxli8023.github.io',
+      owner: 'yxli8023',
+      admin: ['yxli8023'],
+      updateCountCallback: commentCount,
+      ...option,
+      id: isShuoshuo ? path : (option && option.id) || 'ce1ce465d37147d4f912647a303fc72b'
+    })
+
+    gitalk.render('gitalk-container')
+  }
+
+  const loadGitalk = async(el, path) => {
+    if (typeof Gitalk === 'function') initGitalk(el, path)
+    else {
+      await btf.getCSS('https://cdn.jsdelivr.net/npm/gitalk/dist/gitalk.min.css')
+      await btf.getScript('https://cdn.jsdelivr.net/npm/gitalk/dist/gitalk.min.js')
+      initGitalk(el, path)
+    }
+  }
+
+  if (isShuoshuo) {
+    'Gitalk' === 'Gitalk'
+      ? window.shuoshuoComment = { loadComment: loadGitalk }
+      : window.loadOtherComment = loadGitalk
+    return
+  }
+
+  if ('Gitalk' === 'Gitalk' || !false) {
+    if (false) btf.loadComment(document.getElementById('gitalk-container'), loadGitalk)
+    else loadGitalk()
+  } else {
+    window.loadOtherComment = loadGitalk
+  }
+})()</script></div><canvas class="fireworks" mobile="true"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="true" data-click="true"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>
